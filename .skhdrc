@@ -11,8 +11,8 @@
                      ctrl - m3 : skhd --key "ctrl - right"
 # shift + ctrl + alt + cmd - 2 : # Hammerspoon switcher
           ctrl + alt + cmd - 3 : skhd --key "ctrl - up"
-  shift + ctrl + alt + cmd - 3 : skhd --key "f4"
-          ctrl + alt + cmd - 4 : skhd --key "f5"
+  shift + ctrl + alt + cmd - 3 : skhd --key "f5"
+          ctrl + alt + cmd - 4 : skhd --key "f4"
   shift + ctrl + alt + cmd - 4 : skhd --key "f6"
 #         ctrl + alt + cmd - 5 : # Hammerspoon switcher
 # shift + ctrl + alt + cmd - 5 : # Hammerspoon switcher
@@ -83,16 +83,16 @@
   shift + ctrl + alt + cmd - f : yabai -m window --grid 1:1:0:0:1:1
           ctrl + alt + cmd - g : osascript ~/.osascripts/toggle-googlechrome.scpt
   shift + ctrl + alt + cmd - g : yabai -m window --grid 1:4:1:0:2:1
-          ctrl + alt + cmd - h : yabai -m window --grid 80:6:1:0:4:77
+#         ctrl + alt + cmd - h : yabai -m window --grid 80:6:1:0:4:77
 #         ctrl + alt + cmd - h : yabai -m space --rotate 90
-  shift + ctrl + alt + cmd - h : yabai -m window --grid 80:1:0:0:1:77
+# shift + ctrl + alt + cmd - h : yabai -m window --grid 80:1:0:0:1:77
 # shift + ctrl + alt + cmd - h : yabai -m window --toggle split
           ctrl + alt + cmd - j : osascript ~/.osascripts/toggle-messages.scpt
-  shift + ctrl + alt + cmd - j : yabai -m window --grid 2:3:2:0:1:1
+# shift + ctrl + alt + cmd - j : yabai -m window --grid 2:3:2:0:1:1
           ctrl + alt + cmd - k : osascript ~/.osascripts/toggle-signal.scpt
-  shift + ctrl + alt + cmd - k : yabai -m window --grid 2:3:1:1:1:1
+# shift + ctrl + alt + cmd - k : yabai -m window --grid 2:3:1:1:1:1
           ctrl + alt + cmd - l : osascript ~/.osascripts/toggle-line.scpt
-  shift + ctrl + alt + cmd - l : yabai -m window --grid 2:3:1:0:1:1
+# shift + ctrl + alt + cmd - l : yabai -m window --grid 2:3:1:0:1:1
 
 ########## Row Z #########################################################
 
@@ -101,13 +101,13 @@
           ctrl + alt + cmd - x : osascript ~/.osascripts/toggle-codex.scpt
 # shift + ctrl + alt + cmd - x : yabai -m window --grid 2:2:1:1:1:1
           ctrl + alt + cmd - c : osascript ~/.osascripts/toggle-slack.scpt
-  shift + ctrl + alt + cmd - c : yabai -m window --grid 16:1:0:4:1:12
+# shift + ctrl + alt + cmd - c : yabai -m window --grid 16:1:0:4:1:12
                     shift - m3 : yabai -m window --grid 16:1:0:4:1:12
           ctrl + alt + cmd - v : osascript ~/.osascripts/toggle-vscode.scpt
 # shift + ctrl + alt + cmd - v : yabai -m window --grid 40:3:0:1:2:35
-  shift + ctrl + alt + cmd - v : yabai -m window --grid 16:1:0:0:1:12
+# shift + ctrl + alt + cmd - v : yabai -m window --grid 16:1:0:0:1:12
           ctrl + alt + cmd - b : osascript ~/.osascripts/toggle-brave.scpt
-  shift + ctrl + alt + cmd - b : yabai -m window --grid 80:3:0:0:1:80
+# shift + ctrl + alt + cmd - b : yabai -m window --grid 80:3:0:0:1:80
           ctrl + alt + cmd - n : bash ~/bin/macos-move-window-to-next-screen.sh
                       cmd - m3 : bash ~/bin/macos-move-window-to-next-screen.sh
   shift + ctrl + alt + cmd - n : osascript ~/.osascripts/terminal-nosleep.scpt

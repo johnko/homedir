@@ -26,8 +26,8 @@ sy.getMatchingScreensFrame = function()
 end
 sy.totalFrame = sy.getMatchingScreensFrame()
 
--- 34 columns wide, 18 rows tall for veritcal screen
-sy.cols, sy.rows = 34, 18
+-- 68 columns wide, 18 rows tall for veritcal screen
+sy.cols, sy.rows = 68, 18
 sy.marginX, sy.marginY = 8, 8
 
 sy.cellW = sy.totalFrame.w / sy.cols
@@ -55,10 +55,20 @@ end
 local cac = { "cmd", "alt", "ctrl" }
 local cacs = { "cmd", "alt", "ctrl", "shift" }
 
-sy.setKeyBind(cac,  "q", { x = 1,  y = 1, w = 16, h = 16 })
-sy.setKeyBind(cacs, "q", { x = 1,  y = 1, w = 16, h = 8 })
-sy.setKeyBind(cac,  "e", { x = 17, y = 1, w = 16, h = 16 })
-sy.setKeyBind(cacs, "e", { x = 17, y = 1, w = 16, h = 8 })
+sy.setKeyBind(cac,  "q", { x = 2,  y = 1, w = 32, h = 16 })
+sy.setKeyBind(cac,  "e", { x = 34, y = 1, w = 32, h = 16 })
 
-sy.setKeyBind(cacs, "z", { x = 1,  y = 9, w = 16, h = 8 })
-sy.setKeyBind(cacs, "x", { x = 17, y = 9, w = 16, h = 8 })
+sy.setKeyBind(cacs, "q", { x = 2,  y = 1, w = 32, h = 8 })
+sy.setKeyBind(cacs, "e", { x = 34, y = 1, w = 32, h = 8 })
+sy.setKeyBind(cacs, "z", { x = 2,  y = 9, w = 32, h = 8 })
+sy.setKeyBind(cacs, "x", { x = 34, y = 9, w = 32, h = 8 })
+
+sy.setKeyBind(cacs, "j", { x = 2,  y = 1, w = 20, h = 12 })
+sy.setKeyBind(cacs, "k", { x = 23, y = 1, w = 22, h = 12 })
+sy.setKeyBind(cacs, "l", { x = 46, y = 1, w = 20, h = 12 })
+sy.setKeyBind(cacs, "c", { x = 2,  y = 5, w = 20, h = 12 })
+sy.setKeyBind(cacs, "v", { x = 23, y = 5, w = 22, h = 12 })
+sy.setKeyBind(cacs, "b", { x = 46, y = 5, w = 20, h = 12 })
+
+sy.setKeyBind(cac,  "h", { x = 23, y = 1, w = 22, h = 16 })
+sy.setKeyBind(cacs, "h", { x = 2,  y = 1, w = 64, h = 16 })
