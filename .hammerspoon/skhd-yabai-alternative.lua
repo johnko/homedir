@@ -101,6 +101,8 @@ hs.hotkey.bind(cac, "r", function()
   sy.movetotopofscreen()
 end)
 
+sy.setKeyBind(cacs, "h", { x = 2,  y = 1, w = wFull, h = hFull })
+
 sy.setKeyBind(cac,  "q", { x = 2,     y = 1, w = wHalf, h = hFull })
 sy.setKeyBind(cac,  "e", { x = xHalf, y = 1, w = wHalf, h = hFull })
 
@@ -118,6 +120,7 @@ sy.setKeyBind(cacs, "right", { x = xHalf, y = 1,     w = wHalf, h = hFull })
 
 sy.setKeyBind(cac,  "5", { x = 2,  y = 1, w = wThirdSide,   h = hFull })
 sy.setKeyBind(cac,  "6", { x = 23, y = 1, w = wThirdMiddle, h = hFull })
+sy.setKeyBind(cac,  "h", { x = 23, y = 1, w = wThirdMiddle, h = hFull })
 sy.setKeyBind(cac,  "7", { x = 46, y = 1, w = wThirdSide,   h = hFull })
 
 sy.setKeyBind(cacs, "5", { x = 2,  y = 1, w = wThirdSide,   h = hHalf })
@@ -137,9 +140,6 @@ sy.setKeyBind(cacs, "l", { x = 46, y = 1,         w = wThirdSide,   h = hBottom2
 sy.setKeyBind(cacs, "c", { x = 2,  y = yTopThird, w = wThirdSide,   h = hBottom2Thirds })
 sy.setKeyBind(cacs, "v", { x = 23, y = yTopThird, w = wThirdMiddle, h = hBottom2Thirds })
 sy.setKeyBind(cacs, "b", { x = 46, y = yTopThird, w = wThirdSide,   h = hBottom2Thirds })
-
-sy.setKeyBind(cac,  "h", { x = 23, y = 1, w = wThirdMiddle, h = hFull })
-sy.setKeyBind(cacs, "h", { x = 2,  y = 1, w = wFull,        h = hFull })
 
 sy.setKeyBind(cacs, "f", { x = 2,  y = yBottomThird, w = wThirdSide,   h = hBottomThird })
 sy.setKeyBind(cacs, "m", { x = 23, y = yBottomThird, w = wThirdMiddle, h = hBottomThird })
