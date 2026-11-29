@@ -1,6 +1,22 @@
 local sy = {}
 sy.logger = hs.logger.new("sy")
 
+sy.movetotopofscreen = function()
+  local focusedWindow = hs.window.focusedWindow()
+  local screen = focusedWindow:screen()
+  local screenFrame = screen:frame()
+  local windowFrame = focusedWindow:frame()
+  local topY = (10 + screenFrame.y - windowFrame.y)
+  -- sy.logger.ef("windowFrame y %d", topY)
+  if topY < -190 then
+    -- to top of screen
+    focusedWindow:move(windowFrame:move(0, 186 + screenFrame.y - windowFrame.y), screen, true, 0)
+  else
+    -- to top of yabai obeying padding
+    focusedWindow:move(windowFrame:move(0, 1893 + screenFrame.y - windowFrame.y), screen, true, 0)
+  end
+end
+
 -- for _, screen in ipairs(hs.screen.allScreens()) do
 --   if screen ~= nil then
 --     sy.logger.ef("screen uuid %s", screen:getUUID())
@@ -55,6 +71,13 @@ end
 local cac = { "cmd", "alt", "ctrl" }
 local cacs = { "cmd", "alt", "ctrl", "shift" }
 
+hs.hotkey.bind({}, "f14", function()
+  sy.movetotopofscreen()
+end)
+hs.hotkey.bind(cac, "r", function()
+  sy.movetotopofscreen()
+end)
+
 sy.setKeyBind(cac,  "q", { x = 2,  y = 1, w = 32, h = 16 })
 sy.setKeyBind(cac,  "e", { x = 34, y = 1, w = 32, h = 16 })
 
@@ -63,9 +86,10 @@ sy.setKeyBind(cacs, "e", { x = 34, y = 1, w = 32, h = 8 })
 sy.setKeyBind(cacs, "z", { x = 2,  y = 9, w = 32, h = 8 })
 sy.setKeyBind(cacs, "x", { x = 34, y = 9, w = 32, h = 8 })
 
-sy.setKeyBind(cacs, "j", { x = 2,  y = 1, w = 20, h = 12 })
-sy.setKeyBind(cacs, "k", { x = 23, y = 1, w = 22, h = 12 })
-sy.setKeyBind(cacs, "l", { x = 46, y = 1, w = 20, h = 12 })
+sy.setKeyBind(cacs, "j", { x = 2,  y = 1, w = 20, h = 8 })
+sy.setKeyBind(cacs, "k", { x = 23, y = 1, w = 22, h = 8 })
+sy.setKeyBind(cacs, "l", { x = 46, y = 1, w = 20, h = 8 })
+
 sy.setKeyBind(cacs, "c", { x = 2,  y = 5, w = 20, h = 12 })
 sy.setKeyBind(cacs, "v", { x = 23, y = 5, w = 22, h = 12 })
 sy.setKeyBind(cacs, "b", { x = 46, y = 5, w = 20, h = 12 })
