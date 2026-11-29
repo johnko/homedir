@@ -2,12 +2,23 @@
 # grid format is <rows>:<cols>:<start-x>:<start-y>:<width>:<height>
 #####################################################################
 
+########## Mouse #########################################################
+
+                            m4 : skhd --key "ctrl - up"
+                            m3 : skhd --key "ctrl - f4"
+                     ctrl - m4 : skhd --key "ctrl - left"
+                     ctrl - m3 : skhd --key "ctrl - right"
+                      alt - m4 : skhd --key "shift + ctrl + alt + cmd - q"
+                      alt - m3 : skhd --key "shift + ctrl + alt + cmd - z"
+                      cmd - m4 : skhd --key "f4"
+                      cmd - m3 : bash ~/bin/macos-move-window-to-next-screen.sh
+                    shift - m4 : skhd --key "shift + ctrl + alt + cmd - k"
+                    shift - m3 : skhd --key "shift + ctrl + alt + cmd - v"
+
 ########## Numbers #########################################################
 
           ctrl + alt + cmd - 1 : skhd --key "ctrl - left"
-                     ctrl - m4 : skhd --key "ctrl - left"
           ctrl + alt + cmd - 2 : skhd --key "ctrl - right"
-                     ctrl - m3 : skhd --key "ctrl - right"
           ctrl + alt + cmd - 3 : skhd --key "ctrl - up"
   shift + ctrl + alt + cmd - 3 : skhd --key "f5"
           ctrl + alt + cmd - 4 : skhd --key "f4"
@@ -22,9 +33,6 @@
 
           ctrl + alt + cmd - t : osascript ~/.osascripts/toggle-terminal.scpt
                            f15 : osascript ~/.osascripts/toggle-terminal.scpt
-  shift + ctrl + alt + cmd - t : yabai -m window --grid 16:1:0:0:1:12
-                   shift - f15 : yabai -m window --grid 16:1:0:0:1:12
-                    shift - m4 : yabai -m window --grid 16:1:0:0:1:12
 
           ctrl + alt + cmd - y : skhd --restart-service
                            f16 : skhd --restart-service
@@ -33,28 +41,19 @@
 
           ctrl + alt + cmd - u : osascript ~/.osascripts/toggle-googlecalendar.scpt
                            f17 : osascript ~/.osascripts/toggle-googlecalendar.scpt
-  shift + ctrl + alt + cmd - u : yabai -m window --grid 16:1:0:0:1:4
-                   shift - f17 : yabai -m window --grid 16:1:0:0:1:4
 
           ctrl + alt + cmd - i : open -a "iPhone Mirroring"
                            f18 : open -a "iPhone Mirroring"
-  shift + ctrl + alt + cmd - i : yabai -m window --grid 2:3:1:0:1:1
-                   shift - f18 : yabai -m window --grid 2:3:1:0:1:1
 
           ctrl + alt + cmd - o : open -a "System Settings"
                            f19 : open -a "System Settings"
 #                  shift - f19 : # macOS Emoji & Symbols
 
           ctrl + alt + cmd - p : osascript ~/.osascripts/toggle-1password.scpt
-  shift + ctrl + alt + cmd - p : yabai -m window --grid 4:4:1:1:2:2
-#3:3:1:1:1:1
 
 ########## Row A #########################################################
 
-  shift + ctrl + alt + cmd - a : yabai -m window --grid 2:2:0:1:1:1
-  shift + ctrl + alt + cmd - d : yabai -m window --grid 2:2:1:1:1:1
           ctrl + alt + cmd - f : osascript ~/.osascripts/toggle-firefox.scpt
-  shift + ctrl + alt + cmd - f : yabai -m window --grid 1:1:0:0:1:1
           ctrl + alt + cmd - g : osascript ~/.osascripts/toggle-googlechrome.scpt
   shift + ctrl + alt + cmd - g : yabai -m window --grid 1:4:1:0:2:1
           ctrl + alt + cmd - j : osascript ~/.osascripts/toggle-messages.scpt
@@ -66,14 +65,11 @@
           ctrl + alt + cmd - z : osascript ~/.osascripts/toggle-cursor.scpt
           ctrl + alt + cmd - x : osascript ~/.osascripts/toggle-codex.scpt
           ctrl + alt + cmd - c : osascript ~/.osascripts/toggle-slack.scpt
-                    shift - m3 : yabai -m window --grid 16:1:0:4:1:12
           ctrl + alt + cmd - v : osascript ~/.osascripts/toggle-vscode.scpt
           ctrl + alt + cmd - b : osascript ~/.osascripts/toggle-brave.scpt
           ctrl + alt + cmd - n : bash ~/bin/macos-move-window-to-next-screen.sh
-                      cmd - m3 : bash ~/bin/macos-move-window-to-next-screen.sh
   shift + ctrl + alt + cmd - n : osascript ~/.osascripts/terminal-nosleep.scpt
           ctrl + alt + cmd - m : osascript ~/.osascripts/toggle-messages.scpt
-  shift + ctrl + alt + cmd - m : yabai -m window --grid 2:3:2:1:1:1
 
 ########## Right Group Arrows #########################################################
 
@@ -81,18 +77,12 @@
           ctrl + alt + cmd - down  : osascript ~/.osascripts/volume-50.scpt
           ctrl + alt + cmd - left  : osascript ~/.osascripts/volume-25.scpt
           ctrl + alt + cmd - right : osascript ~/.osascripts/volume-75.scpt
-  shift + ctrl + alt + cmd - up    : yabai -m window --grid 100:1:0:0:1:49
-                          alt - m4 : yabai -m window --grid 100:1:0:0:1:49
-  shift + ctrl + alt + cmd - down  : yabai -m window --grid 100:1:0:51:1:49
-                          alt - m3 : yabai -m window --grid 100:1:0:51:1:49
 
 ########## Group Function Keys #########################################################
 
                               f3 : skhd --key "ctrl - up"
-                              m4 : skhd --key "ctrl - up"
 #                             -- : open -a "Mission Control" --args 2 # macOS Application Expose
 #                             f4 : open -a "Mission Control" --args 1 # macOS Show Desktop
-                        cmd - m4 : skhd --key "f4"
 #                             f5 : # macOS Toggle StageManager on/off
 #                             f6 : # macOS Turn Do Not Disturb on/off
                              f11 : osascript ~/.osascripts/terminal-toggle-sudo.scpt
@@ -102,7 +92,6 @@
 ########## Left Group Convenient Keys #########################################################
 
           ctrl + alt + cmd - tab : skhd --key "ctrl - f4"
-                              m3 : skhd --key "ctrl - f4"
 
 # shift + ctrl + alt + cmd - 0x32 : bash ~/bin/macos-move-to-top-of-screen.sh
 

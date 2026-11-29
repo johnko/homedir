@@ -70,6 +70,7 @@ end
 
 local cac = { "cmd", "alt", "ctrl" }
 local cacs = { "cmd", "alt", "ctrl", "shift" }
+local s = { "shift" }
 
 hs.hotkey.bind({}, "f14", function()
   sy.movetotopofscreen()
@@ -86,13 +87,36 @@ sy.setKeyBind(cacs, "e", { x = 34, y = 1, w = 32, h = 8 })
 sy.setKeyBind(cacs, "z", { x = 2,  y = 9, w = 32, h = 8 })
 sy.setKeyBind(cacs, "x", { x = 34, y = 9, w = 32, h = 8 })
 
-sy.setKeyBind(cacs, "j", { x = 2,  y = 1, w = 20, h = 8 })
-sy.setKeyBind(cacs, "k", { x = 23, y = 1, w = 22, h = 8 })
-sy.setKeyBind(cacs, "l", { x = 46, y = 1, w = 20, h = 8 })
+sy.setKeyBind(cacs, "up",    { x = 2,  y = 1, w = 64, h = 8 })
+sy.setKeyBind(cacs, "down",  { x = 2,  y = 9, w = 64, h = 8 })
+sy.setKeyBind(cacs, "left",  { x = 2,  y = 1, w = 32, h = 16 })
+sy.setKeyBind(cacs, "right", { x = 34, y = 1, w = 32, h = 16 })
 
-sy.setKeyBind(cacs, "c", { x = 2,  y = 5, w = 20, h = 12 })
-sy.setKeyBind(cacs, "v", { x = 23, y = 5, w = 22, h = 12 })
-sy.setKeyBind(cacs, "b", { x = 46, y = 5, w = 20, h = 12 })
+sy.setKeyBind(cac,  "5", { x = 2,  y = 1, w = 20, h = 16 })
+sy.setKeyBind(cac,  "6", { x = 23, y = 1, w = 22, h = 16 })
+sy.setKeyBind(cac,  "7", { x = 46, y = 1, w = 20, h = 16 })
+
+sy.setKeyBind(cacs, "5", { x = 2,  y = 1, w = 20, h = 8 })
+sy.setKeyBind(cacs, "6", { x = 23, y = 1, w = 22, h = 8 })
+sy.setKeyBind(cacs, "7", { x = 46, y = 1, w = 20, h = 8 })
+
+sy.setKeyBind(cacs, "t", { x = 2,  y = 9, w = 20, h = 8 })
+sy.setKeyBind(s,  "f15", { x = 2,  y = 9, w = 20, h = 8 })
+sy.setKeyBind(cacs, "u", { x = 23, y = 9, w = 22, h = 8 })
+sy.setKeyBind(s,  "f17", { x = 23, y = 9, w = 22, h = 8 })
+sy.setKeyBind(cacs, "i", { x = 46, y = 9, w = 20, h = 8 })
+sy.setKeyBind(s,  "f18", { x = 46, y = 9, w = 20, h = 8 })
+
+sy.setKeyBind(cacs, "j", { x = 2,  y = 1, w = 20, h = 11 })
+sy.setKeyBind(cacs, "k", { x = 23, y = 1, w = 22, h = 11 })
+sy.setKeyBind(cacs, "l", { x = 46, y = 1, w = 20, h = 11 })
+sy.setKeyBind(cacs, "c", { x = 2,  y = 6, w = 20, h = 11 })
+sy.setKeyBind(cacs, "v", { x = 23, y = 6, w = 22, h = 11 })
+sy.setKeyBind(cacs, "b", { x = 46, y = 6, w = 20, h = 11 })
 
 sy.setKeyBind(cac,  "h", { x = 23, y = 1, w = 22, h = 16 })
 sy.setKeyBind(cacs, "h", { x = 2,  y = 1, w = 64, h = 16 })
+
+sy.setKeyBind(cacs, "f", { x = 2,  y = 12, w = 20, h = 5 })
+sy.setKeyBind(cacs, "m", { x = 23, y = 12, w = 22, h = 5 })
+sy.setKeyBind(cacs, "p", { x = 46, y = 12, w = 20, h = 5 })
