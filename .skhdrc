@@ -11,7 +11,7 @@
                       alt - m4 : skhd --key "shift + ctrl + alt + cmd - q"
                       alt - m3 : skhd --key "shift + ctrl + alt + cmd - z"
                       cmd - m4 : skhd --key "f4"
-                      cmd - m3 : bash ~/bin/macos-move-window-to-next-screen.sh
+                      cmd - m3 : skhd --key "f14"
                     shift - m4 : skhd --key "shift + ctrl + alt + cmd - k"
                     shift - m3 : skhd --key "shift + ctrl + alt + cmd - v"
 
