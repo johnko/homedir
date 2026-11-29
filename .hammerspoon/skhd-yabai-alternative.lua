@@ -25,8 +25,8 @@ end
 --   end
 -- end
 
--- 45 columns wide for 2 screens
-sy.cols = 45
+-- 23 columns wide for 1 screen
+sy.cols = 23
 
 -- Combine specific screens into one bounding box
 sy.getMatchingScreensFrame = function()
@@ -42,6 +42,10 @@ sy.getMatchingScreensFrame = function()
       totalFrame = totalFrame and totalFrame:union(f) or f
     end
     count = count + 1
+  end
+  if count == 2 then
+    -- 45 columns wide for 2 screens
+    sy.cols = 45
   end
   if count == 3 then
     -- 68 columns wide for 3 screens
@@ -121,6 +125,35 @@ sy.setKeyBind(cacs, "down",  { x = xBuffer, y = yHalf,   w = wFull, h = hHalf })
 sy.setKeyBind(cacs, "n",     { x = xBuffer, y = yHalf,   w = wFull, h = hHalf })
 sy.setKeyBind(cacs, "left",  { x = xBuffer, y = yBuffer, w = wHalf, h = hFull })
 sy.setKeyBind(cacs, "right", { x = xHalf,   y = yBuffer, w = wHalf, h = hFull })
+
+if sy.cols == 23 then
+  sy.setKeyBind(cac,  "5", { x = xBuffer, y = yBuffer, w = wFull, h = hFull })
+  sy.setKeyBind(cac,  "6", { x = xBuffer, y = yBuffer, w = wFull, h = hFull })
+  sy.setKeyBind(cac,  "h", { x = xBuffer, y = yBuffer, w = wFull, h = hFull })
+  sy.setKeyBind(cac,  "7", { x = xBuffer, y = yBuffer, w = wFull, h = hFull })
+
+  sy.setKeyBind(cacs, "5", { x = xBuffer, y = yBuffer, w = wFull, h = hHalf })
+  sy.setKeyBind(cacs, "6", { x = xBuffer, y = yBuffer, w = wFull, h = hHalf })
+  sy.setKeyBind(cacs, "7", { x = xBuffer, y = yBuffer, w = wFull, h = hHalf })
+
+  sy.setKeyBind(cacs, "t", { x = xBuffer, y = yHalf, w = wFull, h = hHalf })
+  sy.setKeyBind(s,  "f15", { x = xBuffer, y = yHalf, w = wFull, h = hHalf })
+  sy.setKeyBind(cacs, "u", { x = xBuffer, y = yHalf, w = wFull, h = hHalf })
+  sy.setKeyBind(s,  "f17", { x = xBuffer, y = yHalf, w = wFull, h = hHalf })
+  sy.setKeyBind(cacs, "i", { x = xBuffer, y = yHalf, w = wFull, h = hHalf })
+  sy.setKeyBind(s,  "f18", { x = xBuffer, y = yHalf, w = wFull, h = hHalf })
+
+  sy.setKeyBind(cacs, "j", { x = xBuffer, y = yBuffer,   w = wFull, h = hBottom2Thirds })
+  sy.setKeyBind(cacs, "k", { x = xBuffer, y = yBuffer,   w = wFull, h = hBottom2Thirds })
+  sy.setKeyBind(cacs, "l", { x = xBuffer, y = yBuffer,   w = wFull, h = hBottom2Thirds })
+  sy.setKeyBind(cacs, "c", { x = xBuffer, y = yTopThird, w = wFull, h = hBottom2Thirds })
+  sy.setKeyBind(cacs, "v", { x = xBuffer, y = yTopThird, w = wFull, h = hBottom2Thirds })
+  sy.setKeyBind(cacs, "b", { x = xBuffer, y = yTopThird, w = wFull, h = hBottom2Thirds })
+
+  sy.setKeyBind(cacs, "f", { x = xBuffer, y = yBottomThird, w = wFull, h = hBottomThird })
+  sy.setKeyBind(cacs, "m", { x = xBuffer, y = yBottomThird, w = wFull, h = hBottomThird })
+  sy.setKeyBind(cacs, "p", { x = xBuffer, y = yBottomThird, w = wFull, h = hBottomThird })
+end
 
 if sy.cols == 45 then
   sy.setKeyBind(cac,  "5", { x = xBuffer, y = yBuffer, w = wHalf, h = hFull })
