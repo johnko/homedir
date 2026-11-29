@@ -98,10 +98,10 @@ local yTopThird = (yBuffer + hBottomThird)
 local xMiddleThird = (math.floor(wFull / 3) + 2)
 local x2Thirds = (xMiddleThird * 2)
 
-hs.hotkey.bind({}, "f14", function()
+hs.hotkey.bind(cac, "r", function()
   sy.movetotopofscreen()
 end)
-hs.hotkey.bind(cac, "r", function()
+hs.hotkey.bind({}, "f14", function()
   sy.movetotopofscreen()
 end)
 
