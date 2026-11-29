@@ -32,10 +32,10 @@
           ctrl + alt + cmd - t : osascript ~/.osascripts/toggle-terminal.scpt
                            f15 : osascript ~/.osascripts/toggle-terminal.scpt
 
-          ctrl + alt + cmd - y : skhd --restart-service
-                           f16 : skhd --restart-service
-  shift + ctrl + alt + cmd - y : open -g hammerspoon://restartwindowmanager
-                   shift - f16 : open -g hammerspoon://restartwindowmanager
+          ctrl + alt + cmd - y : open -g hammerspoon://restartwindowmanager
+                           f16 : open -g hammerspoon://restartwindowmanager
+  shift + ctrl + alt + cmd - y : skhd --restart-service
+                   shift - f16 : skhd --restart-service
 
           ctrl + alt + cmd - u : osascript ~/.osascripts/toggle-googlecalendar.scpt
                            f17 : osascript ~/.osascripts/toggle-googlecalendar.scpt
