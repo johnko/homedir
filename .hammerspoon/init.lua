@@ -61,6 +61,10 @@ end)
 
 -- --------------------------------------------------
 
+local skhdYabaiAlt = require 'skhd-yabai-alternative'
+
+-- --------------------------------------------------
+
 -- local config = require 'applications_preferred_display'
 
 -- --------------------------------------------------
@@ -73,7 +77,7 @@ end)
 local restart_windowmanager = require 'restart_windowmanager'
 
 hs.urlevent.bind("restartwindowmanager", function(eventName, params)
-  -- restart_windowmanager.restart(autolayout, nil)
+  restart_windowmanager.restart(nil, nil)
 end)
 
 -- --------------------------------------------------
@@ -111,18 +115,3 @@ hs.urlevent.bind("autolayout", function(eventName, params)
   -- autolayout.autoLayout()
   -- windowhotkeys.createCanvas()
 end)
-
--- hs.grid.setGrid("20x34") -- 20 columns wide, 40 rows tall
--- hs.grid.setMargins({ 8, 8 }) -- optional gaps between windows, in points
--- hs.hotkey.bind({ "cmd", "alt", "ctrl" }, "q", function()
---   local win = hs.window.focusedWindow()
---   if win then
---     hs.grid.set(win, { x = 1, y = 3, w = 9, h = 30 })
---   end
--- end)
--- hs.hotkey.bind({ "cmd", "alt", "ctrl" }, "e", function()
---   local win = hs.window.focusedWindow()
---   if win then
---     hs.grid.set(win, { x = 10, y = 3, w = 9, h = 30 })
---   end
--- end)

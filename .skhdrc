@@ -27,12 +27,12 @@
 
 ########## Row Q #########################################################
 
-          ctrl + alt + cmd - q : yabai -m window --grid 80:100:0:3:49:77
-  shift + ctrl + alt + cmd - q : yabai -m window --grid 2:2:0:0:1:1
+#         ctrl + alt + cmd - q : yabai -m window --grid 80:100:0:3:49:77
+# shift + ctrl + alt + cmd - q : yabai -m window --grid 2:2:0:0:1:1
 #         ctrl + alt + cmd - w : echo
   shift + ctrl + alt + cmd - w : osascript ~/.osascripts/terminal-brew-prune.scpt
-          ctrl + alt + cmd - e : yabai -m window --grid 80:100:51:3:49:77
-  shift + ctrl + alt + cmd - e : yabai -m window --grid 2:2:1:0:1:1
+#         ctrl + alt + cmd - e : yabai -m window --grid 80:100:51:3:49:77
+# shift + ctrl + alt + cmd - e : yabai -m window --grid 2:2:1:0:1:1
 
           ctrl + alt + cmd - r : bash ~/bin/macos-reset-window-layout.sh
                            f14 : bash ~/bin/macos-reset-window-layout.sh
@@ -45,8 +45,10 @@
                    shift - f15 : yabai -m window --grid 16:1:0:0:1:12
                     shift - m4 : yabai -m window --grid 16:1:0:0:1:12
 
-          ctrl + alt + cmd - y : skhd --restart-service && yabai --restart-service
-                           f16 : skhd --restart-service && yabai --restart-service
+          ctrl + alt + cmd - y : skhd --restart-service
+# && yabai --restart-service
+                           f16 : skhd --restart-service
+# && yabai --restart-service
   shift + ctrl + alt + cmd - y : open -g hammerspoon://restartwindowmanager
                    shift - f16 : open -g hammerspoon://restartwindowmanager
 
@@ -95,9 +97,9 @@
 ########## Row Z #########################################################
 
           ctrl + alt + cmd - z : osascript ~/.osascripts/toggle-cursor.scpt
-  shift + ctrl + alt + cmd - z : yabai -m window --grid 2:2:0:1:1:1
+# shift + ctrl + alt + cmd - z : yabai -m window --grid 2:2:0:1:1:1
           ctrl + alt + cmd - x : osascript ~/.osascripts/toggle-codex.scpt
-  shift + ctrl + alt + cmd - x : yabai -m window --grid 2:2:1:1:1:1
+# shift + ctrl + alt + cmd - x : yabai -m window --grid 2:2:1:1:1:1
           ctrl + alt + cmd - c : osascript ~/.osascripts/toggle-slack.scpt
   shift + ctrl + alt + cmd - c : yabai -m window --grid 16:1:0:4:1:12
                     shift - m3 : yabai -m window --grid 16:1:0:4:1:12
@@ -130,9 +132,9 @@
   shift + ctrl + alt + cmd - down  : yabai -m window --grid 100:1:0:51:1:49
                           alt - m3 : yabai -m window --grid 100:1:0:51:1:49
 # shift + ctrl + alt + cmd - left  : yabai -m window --swap west
-  shift + ctrl + alt + cmd - left  : yabai -m window --grid 80:100:0:3:49:77
+# shift + ctrl + alt + cmd - left  : yabai -m window --grid 80:100:0:3:49:77
 # shift + ctrl + alt + cmd - right : yabai -m window --swap east
-  shift + ctrl + alt + cmd - right : yabai -m window --grid 80:100:51:3:49:77
+# shift + ctrl + alt + cmd - right : yabai -m window --grid 80:100:51:3:49:77
 
 ########## Group Function Keys #########################################################
 
