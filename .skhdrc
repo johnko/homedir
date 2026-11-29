@@ -85,13 +85,12 @@
 #                             f6 : # macOS Turn Do Not Disturb on/off
                              f11 : osascript ~/.osascripts/terminal-toggle-sudo.scpt
                              f12 : osascript ~/.osascripts/terminal-brew-update.scpt
-#                            f13 : bash ~/bin/macos-move-to-top-of-screen.sh
 
 ########## Left Group Convenient Keys #########################################################
 
-          ctrl + alt + cmd - tab : skhd --key "ctrl - f4"
+           ctrl + alt + cmd - tab : skhd --key "ctrl - f4"
 
-# shift + ctrl + alt + cmd - 0x32 : bash ~/bin/macos-move-to-top-of-screen.sh
+  shift + ctrl + alt + cmd - 0x32 : skhd --key "f14"
 
 ########## MacOS Custom Keyboard Shortcuts #########################################################
 
