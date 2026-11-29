@@ -29,8 +29,6 @@
 
   shift + ctrl + alt + cmd - w : osascript ~/.osascripts/terminal-brew-prune.scpt
 
-#                  shift - f14 : # macOS Remove Window from Set
-
           ctrl + alt + cmd - t : osascript ~/.osascripts/toggle-terminal.scpt
                            f15 : osascript ~/.osascripts/toggle-terminal.scpt
 
@@ -99,7 +97,6 @@
 #                           f4 : open -a "Mission Control" --args 1 # macOS Show Desktop
 #                           f5 : # macOS Toggle StageManager on/off
 #                           f6 : # macOS Turn Do Not Disturb on/off
-#                  shift - f14 : # macOS Remove Window from Set
 #                  shift - f19 : # macOS Emoji & Symbols
 
 # 0x32 is `
