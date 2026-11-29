@@ -88,7 +88,9 @@ sy.setKeyBind(cacs, "z", { x = 2,  y = 9, w = 32, h = 8 })
 sy.setKeyBind(cacs, "x", { x = 34, y = 9, w = 32, h = 8 })
 
 sy.setKeyBind(cacs, "up",    { x = 2,  y = 1, w = 64, h = 8 })
+sy.setKeyBind(cacs, "g",     { x = 2,  y = 1, w = 64, h = 8 })
 sy.setKeyBind(cacs, "down",  { x = 2,  y = 9, w = 64, h = 8 })
+sy.setKeyBind(cacs, "n",     { x = 2,  y = 9, w = 64, h = 8 })
 sy.setKeyBind(cacs, "left",  { x = 2,  y = 1, w = 32, h = 16 })
 sy.setKeyBind(cacs, "right", { x = 34, y = 1, w = 32, h = 16 })
 

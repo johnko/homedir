@@ -55,20 +55,18 @@
 
           ctrl + alt + cmd - f : osascript ~/.osascripts/toggle-firefox.scpt
           ctrl + alt + cmd - g : osascript ~/.osascripts/toggle-googlechrome.scpt
-  shift + ctrl + alt + cmd - g : yabai -m window --grid 1:4:1:0:2:1
           ctrl + alt + cmd - j : osascript ~/.osascripts/toggle-messages.scpt
           ctrl + alt + cmd - k : osascript ~/.osascripts/toggle-signal.scpt
           ctrl + alt + cmd - l : osascript ~/.osascripts/toggle-line.scpt
 
 ########## Row Z #########################################################
 
-          ctrl + alt + cmd - z : osascript ~/.osascripts/toggle-cursor.scpt
-          ctrl + alt + cmd - x : osascript ~/.osascripts/toggle-codex.scpt
+#         ctrl + alt + cmd - z : osascript ~/.osascripts/toggle-cursor.scpt
+#         ctrl + alt + cmd - x : osascript ~/.osascripts/toggle-codex.scpt
           ctrl + alt + cmd - c : osascript ~/.osascripts/toggle-slack.scpt
           ctrl + alt + cmd - v : osascript ~/.osascripts/toggle-vscode.scpt
           ctrl + alt + cmd - b : osascript ~/.osascripts/toggle-brave.scpt
-          ctrl + alt + cmd - n : bash ~/bin/macos-move-window-to-next-screen.sh
-  shift + ctrl + alt + cmd - n : osascript ~/.osascripts/terminal-nosleep.scpt
+          ctrl + alt + cmd - n : osascript ~/.osascripts/terminal-nosleep.scpt
           ctrl + alt + cmd - m : osascript ~/.osascripts/toggle-messages.scpt
 
 ########## Right Group Arrows #########################################################
