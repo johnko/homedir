@@ -40,8 +40,8 @@ sy.getMatchingScreensFrame = function()
       sy.logger.e("found")
       local f = screen:frame()
       totalFrame = totalFrame and totalFrame:union(f) or f
+      count = count + 1
     end
-    count = count + 1
   end
   if count == 2 then
     -- 45 columns wide for 2 screens
