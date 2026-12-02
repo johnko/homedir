@@ -1,22 +1,32 @@
 local nowplaying = {}
 nowplaying.logger = hs.logger.new("nowplaying")
+nowplaying.maxLength = 30
 nowplaying.menuBarVisible = false
 nowplaying.menuBar = hs.menubar.new()
-nowplaying.menuTable = {
+nowplaying.defaultMenuTable = {
   { title = "Now playing" },
---   { title = "-" },
+  -- { title = "-" },
 }
-nowplaying.menuBar:setMenu(nowplaying.menuTable)
+nowplaying.menuTable = nowplaying.defaultMenuTable
+nowplaying.menuBar:setMenu(nowplaying.defaultMenuTable)
 
 nowplaying.getNowPlaying = function()
   local song = hs.execute("/opt/homebrew/bin/nowplaying-cli get title artist")
   return song
 end
 
+nowplaying.truncate = function(str)
+  if #str > nowplaying.maxLength then
+    return str:sub(1, nowplaying.maxLength - 3) .. "..."
+  end
+  return str
+end
+
 nowplaying.alertNowPlaying = function()
   local song = nowplaying.getNowPlaying()
   if song then
-      local displayStr = ("🎵 " .. string.gsub(song, "\n", " - ", 1)):gsub("^%s*(.-)%s*$", "%1")
+      local iconTitleArtist = ("🎵 " .. string.gsub(song, "\n", " - ", 1)):gsub("^%s*(.-)%s*$", "%1")
+      local displayStr = nowplaying.truncate(iconTitleArtist)
       hs.alert.show(displayStr)
   end
 end
@@ -24,10 +34,18 @@ end
 nowplaying.updateNowPlayingMenuBar = function()
   local song = nowplaying.getNowPlaying()
   if song then
-    local displayStr = ("♫ " .. string.gsub(song, "\n", " - ", 1)):gsub("^%s*(.-)%s*$", "%1")
+    local iconTitleArtist = ("♫ " .. string.gsub(song, "\n", " - ", 1)):gsub("^%s*(.-)%s*$", "%1")
+    local displayStr = nowplaying.truncate(iconTitleArtist)
     nowplaying.menuBar:setTitle(displayStr)
+    nowplaying.menuTable = {
+      { title = "Now playing" },
+      { title = "-" },
+      { title = iconTitleArtist },
+    }
+    nowplaying.menuBar:setMenu(nowplaying.menuTable)
   else
     nowplaying.menuBar:setTitle("")
+    nowplaying.menuBar:setMenu(nowplaying.defaultMenuTable)
   end
 end
 
