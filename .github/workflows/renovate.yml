@@ -4,7 +4,7 @@ concurrency:
 jobs:
   call-workflow:
     secrets: inherit
-    uses: johnko/renovate-config/.github/workflows/renovate-shared.yml@493c619cc89274a39eda48ba945ade0e1fa59da1 # main
+    uses: johnko/renovate-config/.github/workflows/renovate-shared.yml@f5525610c83ef96bb0e4207b69f262e659bdc455 # main
     with:
       logLevel: ${{ inputs.logLevel }}
       overrideSchedule: ${{ inputs.overrideSchedule == 'true' && 'true' || '' }}
