@@ -98,7 +98,7 @@ local hBottomThird = (hFull - yBottomThird + yBuffer)
 local hBottom2Thirds = (yBottomThird - yBuffer)
 local wThirdSide = (math.floor(wFull / 3) - 1)
 local wThirdMiddle = (math.floor(wFull / 3) + 1)
-local yTopThird = (yBuffer + hBottomThird)
+local yTopTwoThird = (yBuffer + hBottomThird)
 local xMiddleThird = (math.floor(wFull / 3) + 2)
 local x2Thirds = (xMiddleThird * 2)
 
@@ -148,13 +148,13 @@ if sy.cols == 23 then
   sy.setKeyBind(cacs, "j", { x = xBuffer, y = yBuffer,   w = wFull, h = hBottom2Thirds })
   sy.setKeyBind(cacs, "k", { x = xBuffer, y = yBuffer,   w = wFull, h = hBottom2Thirds })
   sy.setKeyBind(cacs, "l", { x = xBuffer, y = yBuffer,   w = wFull, h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "c", { x = xBuffer, y = yTopThird, w = wFull, h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "v", { x = xBuffer, y = yTopThird, w = wFull, h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "b", { x = xBuffer, y = yTopThird, w = wFull, h = hBottom2Thirds })
+  sy.setKeyBind(cacs, "c", { x = xBuffer, y = yTopTwoThird, w = wFull, h = hBottom2Thirds })
+  sy.setKeyBind(cacs, "v", { x = xBuffer, y = yTopTwoThird, w = wFull, h = hBottom2Thirds })
+  sy.setKeyBind(cacs, "b", { x = xBuffer, y = yTopTwoThird, w = wFull, h = hBottom2Thirds })
 
-  sy.setKeyBind(cacs, "f", { x = xBuffer, y = yBottomThird, w = wFull, h = hBottomThird })
-  sy.setKeyBind(cacs, "m", { x = xBuffer, y = yBottomThird, w = wFull, h = hBottomThird })
-  sy.setKeyBind(cacs, "p", { x = xBuffer, y = yBottomThird, w = wFull, h = hBottomThird })
+  sy.setKeyBind(cacs, "f", { x = xBuffer, y = yBuffer, w = wFull, h = hBottomThird })
+  sy.setKeyBind(cacs, "m", { x = xBuffer, y = yBuffer, w = wFull, h = hBottomThird })
+  sy.setKeyBind(cacs, "p", { x = xBuffer, y = yBuffer, w = wFull, h = hBottomThird })
 end
 
 if sy.cols == 45 then
@@ -177,13 +177,13 @@ if sy.cols == 45 then
   sy.setKeyBind(cacs, "j", { x = xBuffer, y = yBuffer,   w = wHalf, h = hBottom2Thirds })
   sy.setKeyBind(cacs, "k", { x = xBuffer, y = yBuffer,   w = wHalf, h = hBottom2Thirds })
   sy.setKeyBind(cacs, "l", { x = xHalf,   y = yBuffer,   w = wHalf, h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "c", { x = xBuffer, y = yTopThird, w = wHalf, h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "v", { x = xBuffer, y = yTopThird, w = wHalf, h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "b", { x = xHalf,   y = yTopThird, w = wHalf, h = hBottom2Thirds })
+  sy.setKeyBind(cacs, "c", { x = xBuffer, y = yTopTwoThird, w = wHalf, h = hBottom2Thirds })
+  sy.setKeyBind(cacs, "v", { x = xBuffer, y = yTopTwoThird, w = wHalf, h = hBottom2Thirds })
+  sy.setKeyBind(cacs, "b", { x = xHalf,   y = yTopTwoThird, w = wHalf, h = hBottom2Thirds })
 
-  sy.setKeyBind(cacs, "f", { x = xBuffer, y = yBottomThird, w = wHalf, h = hBottomThird })
-  sy.setKeyBind(cacs, "m", { x = xBuffer, y = yBottomThird, w = wHalf, h = hBottomThird })
-  sy.setKeyBind(cacs, "p", { x = xHalf,   y = yBottomThird, w = wHalf, h = hBottomThird })
+  sy.setKeyBind(cacs, "f", { x = xBuffer, y = yBuffer, w = wHalf, h = hBottomThird })
+  sy.setKeyBind(cacs, "m", { x = xBuffer, y = yBuffer, w = wHalf, h = hBottomThird })
+  sy.setKeyBind(cacs, "p", { x = xHalf,   y = yBuffer, w = wHalf, h = hBottomThird })
 end
 
 if sy.cols == 68 then
@@ -206,11 +206,11 @@ if sy.cols == 68 then
   sy.setKeyBind(cacs, "j", { x = xBuffer,      y = yBuffer,   w = wThirdSide,   h = hBottom2Thirds })
   sy.setKeyBind(cacs, "k", { x = xMiddleThird, y = yBuffer,   w = wThirdMiddle, h = hBottom2Thirds })
   sy.setKeyBind(cacs, "l", { x = x2Thirds,     y = yBuffer,   w = wThirdSide,   h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "c", { x = xBuffer,      y = yTopThird, w = wThirdSide,   h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "v", { x = xMiddleThird, y = yTopThird, w = wThirdMiddle, h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "b", { x = x2Thirds,     y = yTopThird, w = wThirdSide,   h = hBottom2Thirds })
+  sy.setKeyBind(cacs, "c", { x = xBuffer,      y = yTopTwoThird, w = wThirdSide,   h = hBottom2Thirds })
+  sy.setKeyBind(cacs, "v", { x = xMiddleThird, y = yTopTwoThird, w = wThirdMiddle, h = hBottom2Thirds })
+  sy.setKeyBind(cacs, "b", { x = x2Thirds,     y = yTopTwoThird, w = wThirdSide,   h = hBottom2Thirds })
 
-  sy.setKeyBind(cacs, "f", { x = xBuffer,      y = yBottomThird, w = wThirdSide,   h = hBottomThird })
-  sy.setKeyBind(cacs, "m", { x = xMiddleThird, y = yBottomThird, w = wThirdMiddle, h = hBottomThird })
-  sy.setKeyBind(cacs, "p", { x = x2Thirds,     y = yBottomThird, w = wThirdSide,   h = hBottomThird })
+  sy.setKeyBind(cacs, "f", { x = xBuffer,      y = yBuffer, w = wThirdSide,   h = hBottomThird })
+  sy.setKeyBind(cacs, "m", { x = xMiddleThird, y = yBuffer, w = wThirdMiddle, h = hBottomThird })
+  sy.setKeyBind(cacs, "p", { x = x2Thirds,     y = yBuffer, w = wThirdSide,   h = hBottomThird })
 end
