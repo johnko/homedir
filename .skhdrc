@@ -34,14 +34,14 @@
 
           ctrl + alt + cmd - y : open -g hammerspoon://restartwindowmanager
                            f16 : open -g hammerspoon://restartwindowmanager
-  shift + ctrl + alt + cmd - y : skhd --restart-service
-                   shift - f16 : skhd --restart-service
 
           ctrl + alt + cmd - u : osascript ~/.osascripts/toggle-googlecalendar.scpt
                            f17 : osascript ~/.osascripts/toggle-googlecalendar.scpt
 
           ctrl + alt + cmd - i : open -a "iPhone Mirroring"
                            f18 : open -a "iPhone Mirroring"
+  shift + ctrl + alt + cmd - i : skhd --restart-service
+                   shift - f18 : skhd --restart-service
 
           ctrl + alt + cmd - o : open -a "System Settings"
                            f19 : open -a "System Settings"
