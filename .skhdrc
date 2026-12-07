@@ -65,7 +65,7 @@
           ctrl + alt + cmd - v : osascript ~/.osascripts/toggle-vscode.scpt
           ctrl + alt + cmd - b : osascript ~/.osascripts/toggle-brave.scpt
           ctrl + alt + cmd - n : osascript ~/.osascripts/terminal-nosleep.scpt
-          ctrl + alt + cmd - m : osascript ~/.osascripts/toggle-messages.scpt
+          ctrl + alt + cmd - m : osascript ~/.osascripts/toggle-discord.scpt
 
 ########## Right Group Arrows #########################################################
 
