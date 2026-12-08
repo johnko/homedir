@@ -39,6 +39,7 @@
 /.config/op/config
 /.config/op/op-daemon.sock
 /.config/pip/
+/.copilot/
 /.cups/lpoptions
 /.cursor/
 /.default-browser.tmp
@@ -103,6 +104,7 @@
 /.zsh_sessions/
 /Applications/
 /bin/borders
+/bin/op
 /bin/skhd
 /bin/utmctl
 /bin/yabai
