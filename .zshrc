@@ -120,6 +120,10 @@ fi
 # fi
 
 ##########
+# user@hostname in case ssh in
+PROMPT=" %F{magenta}%n%F{black}@%F{white}%m"$PROMPT
+
+##########
 # Time on left
 PROMPT='%D{%F %T}'$PROMPT
 # refresh time
