@@ -80,6 +80,7 @@
 /.sqlcl/
 /.sqldeveloper/
 /.ssh/*.pub
+/.ssh/authorized_keys
 /.ssh/config
 /.ssh/id_*
 /.ssh/known_hosts*
