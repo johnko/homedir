@@ -85,6 +85,7 @@ for i in ~/.bash_path ~/.bash_exports ~/.bash_aliases ~/.bash_colors ~/.bash_sec
   [[ -f $i ]] && source $i
 done
 
+PROMPT=" "$PROMPT
 # PROMPT='[$(arch)]'$PROMPT
 
 export npm_config_cache="$HOME/.npm/$(arch)"
