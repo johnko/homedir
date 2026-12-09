@@ -1,63 +1,101 @@
 # brew bundle
 
-# macOS Apps
-cask "1password"
-# cask "cloudflare-warp"
-cask "discord"
-cask "gimp"
-cask "lm-studio"
-cask "lulu"
+########## macOS Apps
+# brew "mas"
+# cask "1password"
+# cask "gimp"
+# cask "hammerspoon"
+# mas "Keynote", id: 361285480
+# mas "Numbers", id: 361304891
+# mas "Pages", id: 361309726
+
+########## AI
+# cask "lm-studio"
+# cask "codex-app"
 # cask "ollama-app"
-cask "signal"
-mas "LINE", id: 539883307
+# cask "cursor"
+
+########## Messaging
+# cask "discord"
+# cask "signal"
+# mas "LINE", id: 539883307
 # mas "Slack", id: 803453959
-mas "Tailscale", id: 1475387142
 
-# Web Browsers
-cask "brave-browser"
-cask "firefox"
+########## Networking
+# cask "cloudflare-warp"
+# cask "lulu"
+# mas "Tailscale", id: 1475387142
 
-# Shell / CLI Tools
-# brew "direnv"
-# brew "fx"
-brew "gh"
-# brew "jless"
-brew "nowplaying-cli"
-# brew "shellcheck"
-# brew "shfmt"
-brew "switchaudio-osx"
-# brew "wget"
-# brew "xz"
+########## Web Browsers
+# cask "brave-browser"
+# cask "firefox"
+# cask "google-chrome"
 
-# Cloud / AWS
+########## Shell / Media CLI Tools
+# brew "nowplaying-cli"
+# brew "switchaudio-osx"
+
+########## Cloud / AWS
 # brew "aws-vault"
+# brew "awscli"
 # tap "hashicorp/tap"
 # brew "hashicorp/tap/terraform"
 # cask "sentinel"
 
-# Docker / k8s
-# cask "docker-desktop"
+########## Developer
+# brew "direnv"
+# brew "fx"
+# brew "gnupg"
+# brew "jq"
+# brew "tmux"
+# brew "ykman"
+# brew "yq"
+# cask "1password-cli"
+# brew "gh"
+# brew "jless"
+# brew "libyaml"
+# brew "mise"
+# brew "ruby-build"
+# brew "shellcheck"
+# brew "shfmt"
+# brew "sqlfluff"
+# brew "watchman"
+# brew "wget"
+# brew "xz"
+# cask "visual-studio-code"
+
+########## iOS
+# brew "cocoapods"
+# mas "Xcode", id: 497799835
+# tap "wix/brew"
+# brew "wix/brew/applesimutils"
+
+########## Android
+# brew "openjdk"
+# cask "android-commandlinetools"
+# cask "android-platform-tools"
+# cask "android-studio"
+
+########## Keyboard / QMK / VIA
+# cask "via" # usevia.app
+
+########## Docker / k8s
+# brew "docker-compose"
 # brew "helm"
 # brew "k9s"
 # brew "kind"
+# brew "kubernetes-cli"
+# brew "podman"
+# cask "docker-desktop"
 # cask "kui"
+# cask "podman-desktop"
 
-# Dev
-# cask "codex-app"
-# cask "cursor"
-# brew "cocoapods"
-# brew "libyaml"
-# brew "openjdk"
-# brew "ruby-build"
-# brew "sqlfluff"
-# brew "watchman"
-# tap "wix/brew"
-# brew "wix/brew/applesimutils"
-# cask "android-studio"
-# cask "android-commandlinetools"
-# cask "android-platform-tools"
+########## Lab / Virtualization
+# cask "multipass" if Hardware::CPU.intel?
+# cask "utm" if Hardware::CPU.intel?
+# cask "virtualbox" if Hardware::CPU.intel?
 
-# VS Code extensions
+########## VS Code extensions
 # vscode "amazonwebservices.aws-toolkit-vscode"
 # vscode "dbaeumer.vscode-eslint"
 # vscode "docsmsft.docs-article-templates"
@@ -97,11 +135,3 @@ brew "switchaudio-osx"
 # vscode "ms-vscode.remote-repositories"
 # vscode "redhat.vscode-xml"
 # vscode "redhat.vscode-yaml"
-
-# Keyboard / QMK / VIA
-# cask "via"
-
-# Lab / Virtualization
-# cask "multipass" if Hardware::CPU.intel?
-# cask "utm" if Hardware::CPU.intel?
-# cask "virtualbox" if Hardware::CPU.intel?
