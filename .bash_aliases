@@ -26,6 +26,7 @@ fi
 # macOS aliases
 if [[ -e /Users ]]; then
   alias cdoe="code"
+  alias code="/Applications/Visual\ Studio\ Code.app/Contents/MacOS/Code"
   alias iftop="sudo /usr/local/sbin/iftop -nBP"
   alias ls="ls -1G"
   alias pmgetprevent="pmset -g | grep prevent"
