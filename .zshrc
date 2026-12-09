@@ -72,8 +72,10 @@ ZSH_COMMAND_TIME_MIN_SECONDS=-1
 source $HOME/.zsh/zsh-command-time/command-time.plugin.zsh
 KUBE_PS1_HIDE_IF_NOCONTEXT=true
 KUBE_PS1_NS_ENABLE=false
-source $HOME/.zsh/kube-ps1/kube-ps1.sh
-PROMPT=$' $(kube_ps1)\n'$PROMPT
+if type kubectl &>/dev/null ; then
+  source $HOME/.zsh/kube-ps1/kube-ps1.sh
+  PROMPT=$' $(kube_ps1)\n'$PROMPT
+fi
 source $HOME/.zsh/zsh-colored-man-pages/colored-man-pages.plugin.zsh
 
 ##########
