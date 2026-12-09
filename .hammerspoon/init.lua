@@ -21,11 +21,11 @@ usedmemory.showUsedMemoryMenuBar()
 -- --------------------------------------------------
 
 local mousehighlight = require 'mousehighlight'
-local nowplaying = require 'nowplaying'
-nowplaying.showNowPlayingMenuBar()
+-- local nowplaying = require 'nowplaying'
+-- nowplaying.showNowPlayingMenuBar()
 local mouseAndMusic = function()
   mousehighlight.mouseHighlight()
-  nowplaying.toggleNowPlayingMenuBar()
+  -- nowplaying.toggleNowPlayingMenuBar()
 end
 hs.hotkey.bind( { "ctrl", "alt", "cmd" }, "`", false, mouseAndMusic)
 

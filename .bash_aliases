@@ -29,6 +29,7 @@ if [[ -e /Users ]]; then
   alias iftop="sudo /usr/local/sbin/iftop -nBP"
   alias ls="ls -1G"
   alias pmgetprevent="pmset -g | grep prevent"
+  alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 
   ########################################
   # macOS functions
@@ -471,13 +472,13 @@ lint() {
 ########################################
 
 nosleep() {
-  NO_SLEEP_VIDEO_FILE=$(find /Library/Application\ Support/com.apple.idleassetsd/Customer/4KSDR240FPS -type f -name '*.mov' | sort -R | tail -n 1)
+  NO_SLEEP_VIDEO_FILE=$(find "$HOME/Library/Application Support/com.apple.wallpaper/aerials/videos" -type f -name '*.mov' | sort -R | tail -n 1)
   if [[ -z $NO_SLEEP_VIDEO_FILE ]]; then
     NO_SLEEP_VIDEO_FILE="/System/Library/CoreServices/NotificationCenter.app/Contents/Resources/mac_widgets-edu_full.mov"
   fi
   export NO_SLEEP_VIDEO_FILE
-  envsubst <~/.nosleep/video.html.example >~/.nosleep/video.html
-  envsubst <~/.nosleep/clock.html.example >~/.nosleep/clock.html
+  ruby -pe '$_.gsub!(/\$\{?(\w+)\}?/) { ENV[$1] }' <~/.nosleep/video.html.example >~/.nosleep/video.html
+  ruby -pe '$_.gsub!(/\$\{?(\w+)\}?/) { ENV[$1] }' <~/.nosleep/clock.html.example >~/.nosleep/clock.html
   if ls -1 /Applications | grep -q -i brave; then
     BROWSER_APP="Brave Browser"
   else
