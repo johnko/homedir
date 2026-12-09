@@ -54,7 +54,8 @@ zstyle :prompt:pure:virtualenv color '#FF8000'
 
 # turn on git stash status
 zstyle :prompt:pure:git:stash show yes
-prompt pure
+
+SSH_CONNECTION= prompt pure
 
 ##########
 # Plugins from https://github.com/unixorn/awesome-zsh-plugins#plugins
