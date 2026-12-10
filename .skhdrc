@@ -53,7 +53,7 @@
 
           ctrl + alt + cmd - f : osascript ~/.osascripts/toggle-firefox.scpt
           ctrl + alt + cmd - g : osascript ~/.osascripts/toggle-googlechrome.scpt
-          ctrl + alt + cmd - j : osascript ~/.osascripts/toggle-messages.scpt
+          ctrl + alt + cmd - j : osascript ~/.osascripts/toggle-discord.scpt
           ctrl + alt + cmd - k : osascript ~/.osascripts/toggle-signal.scpt
           ctrl + alt + cmd - l : osascript ~/.osascripts/toggle-line.scpt
 
@@ -65,7 +65,7 @@
           ctrl + alt + cmd - v : osascript ~/.osascripts/toggle-vscode.scpt
           ctrl + alt + cmd - b : osascript ~/.osascripts/toggle-brave.scpt
           ctrl + alt + cmd - n : osascript ~/.osascripts/terminal-nosleep.scpt
-          ctrl + alt + cmd - m : osascript ~/.osascripts/toggle-discord.scpt
+          ctrl + alt + cmd - m : osascript ~/.osascripts/toggle-messages.scpt
 
 ########## Right Group Arrows #########################################################
 
