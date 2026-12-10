@@ -11,5 +11,7 @@ set -ux
 
 for cmd in rsynct rsyncc; do
   eval "$cmd ~/.lmstudio/hub/models/ lms@$1:.lmstudio/hub/models/"
+done
+for cmd in rsynct rsyncc; do
   eval "$cmd ~/.lmstudio/models/     lms@$1:.lmstudio/models/"
 done
