@@ -98,10 +98,10 @@ export GPG_TTY=$(tty)
 
 ##########
 # Masked ip addresses on right, only execute on new session, not every second
-if type get-publicip &>/dev/null ; then
-  ip_addresses_public=$(get-publicip | sed 's/\.[0-9]*\.[0-9]*\./.z.z./g' | tr -d "\n")
-  PROMPT=" %F{yellow}$ip_addresses_public%F{reset}"$PROMPT
-fi
+# if type get-publicip &>/dev/null ; then
+#   ip_addresses_public=$(get-publicip | sed 's/\.[0-9]*\.[0-9]*\./.z.z./g' | tr -d "\n")
+#   PROMPT=" %F{yellow}$ip_addresses_public%F{reset}"$PROMPT
+# fi
 if type get-ip &>/dev/null ; then
   ip_addresses_local=$(get-ip | sed 's/\.[0-9]*\.[0-9]*\./.y.y./g' | tr "\n" " " | sed 's/ $//')
   PROMPT=" %F{cyan}$ip_addresses_local"$PROMPT
