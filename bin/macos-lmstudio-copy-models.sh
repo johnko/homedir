@@ -8,6 +8,8 @@ set +ux
 source ~/.bash_aliases
 
 set -ux
-rsynct ~/.lmstudio/models/ lms@$1:.lmstudio/models/
 
-rsyncc ~/.lmstudio/models/ lms@$1:.lmstudio/models/
+for cmd in rsynct rsyncc; do
+  $cmd ~/.lmstudio/hub/models/ lms@$1:.lmstudio/hub/models/
+  $cmd ~/.lmstudio/models/     lms@$1:.lmstudio/models/
+done
