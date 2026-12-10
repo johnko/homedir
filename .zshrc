@@ -40,7 +40,7 @@ export VIRTUAL_ENV_DISABLE_PROMPT=1
 fpath+=($HOME/.zsh/pure)
 autoload -U promptinit; promptinit
 # custom symbol
-PURE_PROMPT_SYMBOL=$'⚑❯'
+# PURE_PROMPT_SYMBOL=$'⚑❯'
 # PURE_PROMPT_SYMBOL=$'\n❯'
 # show exec duration in prompt after 0 seconds (always)
 PURE_CMD_MAX_EXEC_TIME=-1
