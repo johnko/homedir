@@ -27,6 +27,8 @@
 /.cache/
 /.cagent/
 /.cisco/
+/.claude.json
+/.claude/
 /.cocoapods/repos/
 /.codex/
 /.config/cagent/
@@ -56,6 +58,8 @@
 /.lesshst
 /.lmstudio-home-pointer
 /.lmstudio/
+/.local/bin/
+/.local/lib/
 /.local/man/yabai.1
 /.local/share/
 /.local/state/
