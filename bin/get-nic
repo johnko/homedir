@@ -1,10 +1,21 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if type ifconfig &>/dev/null; then
-  for iface in $(ifconfig | grep -E '(^[a-z]|inet\s)' | grep -B1 'inet' | grep 'UP' | grep -v 'POINTOPOINT' | awk -F: '{print $1}' | grep -v -E '^(lo0)'); do
-    ifconfig $iface | grep -E '(^[a-z]|inet\s)' | grep -B1 'inet' | sed -e 's/flags=.*UP,/UP,/' -e 's/UP,.*//' -e "s, netmask,\n	netmask," -e "s, broadcast,\n	broadcast,"
-  done
-elif type networkctl &>/dev/null; then
-  networkctl status 2>&1 | grep -v -E '(docker|carrier|Link)'
+if command -v ifconfig &>/dev/null; then
+  ifconfig | awk '
+    /^[a-z0-9]+:/ {
+      iface = $1
+      sub(":", "", iface)
+      valid = (iface != "lo0" && $0 ~ /UP/ && $0 !~ /POINTOPOINT/)
+    }
+    valid && $1 == "inet" {
+      print iface ":"
+      print "\tinet " $2
+      for (i = 3; i <= NF; i += 2) {
+        print "\t" $i " " $(i+1)
+      }
+    }
+  '
+elif command -v networkctl &>/dev/null; then
+  networkctl status 2>&1 | grep -vE '(docker|carrier|Link)'
 fi
