@@ -1,7 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-total=$(sysctl -n hw.memsize | awk '{print $1/1024/1024/1024}')
-used=$(top -l 1 -s 0 | grep 'PhysMem' | grep -o '[0-9A-Z]* used' | sed 's/G used//')
+total=$(sysctl -n hw.memsize)
 
-echo "$used $total" | awk '{printf "%.0f%%\n", 100*$1/$2}'
+vm_stat | awk -v total="$total" '
+  /page size of/ { page_size = $8 }
+  /^Pages active:/ { active = $3 }
+  /^Pages wired down:/ { wired = $4 }
+  /^Pages occupied by compressor:/ { compressed = $5 }
+  END {
+    gsub(/\./, "", active)
+    gsub(/\./, "", wired)
+    gsub(/\./, "", compressed)
+    used_bytes = (active + wired + compressed) * page_size
+    printf "%.0f%%\n", (used_bytes / total) * 100
+  }
+'
