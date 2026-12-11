@@ -9,7 +9,7 @@
                      ctrl - m4 : skhd --key "ctrl - left"
                      ctrl - m3 : skhd --key "ctrl - right"
                       alt - m4 : skhd --key "shift + ctrl + alt + cmd - 6"
-                      alt - m3 : skhd --key "shift + ctrl + alt + cmd - u"
+                      alt - m3 : skhd --key "shift + ctrl + alt + cmd - y"
                       cmd - m4 : skhd --key "f4"
                       cmd - m3 : skhd --key "f14"
                     shift - m4 : skhd --key "shift + ctrl + alt + cmd - k"
