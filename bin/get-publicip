@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if type curl &>/dev/null; then
-  curl --silent --location https://checkip.amazonaws.com
-elif type wget &>/dev/null; then
-  wget --quiet -O - https://checkip.amazonaws.com
+URL="https://checkip.amazonaws.com"
+
+if command -v curl &>/dev/null; then
+  curl -4 --silent --fail --location --max-time 5 "$URL"
+elif command -v wget &>/dev/null; then
+  wget -4 --quiet --timeout=5 -O - "$URL"
+else
+  echo "Error: neither curl nor wget is installed." >&2
+  exit 1
 fi
