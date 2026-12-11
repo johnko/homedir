@@ -1,10 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if type ifconfig &>/dev/null; then
-  for iface in $(ifconfig | grep -E '(^[a-z]|inet\s)' | grep -B1 'inet' | grep 'UP' | grep -v 'POINTOPOINT' | awk -F: '{print $1}' | grep -v -E '^(lo0)'); do
-    ifconfig $iface | sed -e 's;broadcast.*;;' -e 's;Bcast.*;;' -e 's;netmast.*;;' -e 's;Mask.*;;' | grep -o -E '[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}' | uniq
-  done
-elif type networkctl &>/dev/null; then
-  networkctl status 2>&1 | grep -v -E '(docker|carrier|Link)' | grep -v 'Gateway' | grep ' on ' | grep -o -E '[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}'
+if command -v ifconfig &>/dev/null; then
+  ifconfig | awk '
+    /^[a-z0-9]+:/ {
+      iface = $1
+      sub(":", "", iface)
+      valid = (iface != "lo0" && $0 ~ /UP/ && $0 !~ /POINTOPOINT/)
+    }
+    valid && $1 == "inet" {
+      print $2
+    }
+  '
+elif command -v networkctl &>/dev/null; then
+  networkctl status 2>&1 | grep -vE '(docker|carrier|Link|Gateway)' | grep ' on ' | grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}'
 fi
