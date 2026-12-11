@@ -1,12 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if type lsof &>/dev/null; then
-  lsof -i -nP | grep LISTEN
-elif type ss &>/dev/null; then
-  # apt update -y && apt install -y iproute2
-  ss -lnptu | grep LISTEN
-elif type netstat &>/dev/null; then
-  # apt update -y && apt install -y net-tools
-  netstat -an | grep LISTEN
+if [[ "$OSTYPE" == "darwin"* && $EUID -ne 0 ]]; then
+  echo "Hint: Run with 'sudo' to see system-wide listening ports." >&2
+fi
+
+if command -v lsof &>/dev/null; then
+  # Use -sTCP:LISTEN to filter natively and avoid grep exit code 1
+  lsof -iTCP -sTCP:LISTEN -nP
+elif command -v ss &>/dev/null; then
+  ss -lntu
+elif command -v netstat &>/dev/null; then
+  netstat -an | grep LISTEN || true
+else
+  echo "Error: Neither lsof, ss, nor netstat is installed." >&2
+  exit 1
 fi
