@@ -113,7 +113,7 @@ end)
 sy.setKeyBind(cac,  "8", { x = 0, y = 0, w = sy.cols, h = sy.rows })
 
 -- bordered fullscreen
-sy.setKeyBind(cacs, "h", { x = xBuffer, y = yBuffer, w = wFull, h = hFull })
+sy.setKeyBind(cacs, "8", { x = xBuffer, y = yBuffer, w = wFull, h = hFull })
 
 sy.setKeyBind(cac,  "q", { x = xBuffer, y = yBuffer, w = wHalf, h = hFull })
 sy.setKeyBind(cac,  "e", { x = xHalf,   y = yBuffer, w = wHalf, h = hFull })
@@ -159,7 +159,7 @@ if sy.cols == 23 then
   sy.setKeyBind(cacs, "p", { x = xBuffer, y = yBuffer, w = wFull, h = hBottomThird })
 
   -- 1/1 x 2/3
-  sy.setKeyBind(cacs, "8", { x = xBuffer, y = yTopTwoThird, w = wFull, h = hBottom2Thirds })
+  sy.setKeyBind(cacs, "h", { x = xBuffer, y = yTopTwoThird, w = wFull, h = hBottom2Thirds })
 end
 
 if sy.cols == 45 then
@@ -191,7 +191,7 @@ if sy.cols == 45 then
   sy.setKeyBind(cacs, "p", { x = xHalf,   y = yBuffer, w = wHalf, h = hBottomThird })
 
   -- 2/2 x 2/3
-  sy.setKeyBind(cacs, "8", { x = xBuffer, y = yTopTwoThird, w = wFull, h = hBottom2Thirds })
+  sy.setKeyBind(cacs, "h", { x = xBuffer, y = yTopTwoThird, w = wFull, h = hBottom2Thirds })
 end
 
 if sy.cols == 68 then
@@ -223,5 +223,5 @@ if sy.cols == 68 then
   sy.setKeyBind(cacs, "p", { x = x2Thirds,     y = yBuffer, w = wThirdSide,   h = hBottomThird })
 
   -- 2/3 x 2/3
-  sy.setKeyBind(cacs, "8", { x = xBuffer, y = yTopTwoThird, w = (wThirdSide + wThirdMiddle), h = hBottom2Thirds })
+  sy.setKeyBind(cacs, "h", { x = xBuffer, y = yTopTwoThird, w = (wThirdSide + wThirdMiddle), h = hBottom2Thirds })
 end
