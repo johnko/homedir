@@ -86,6 +86,7 @@
 
            ctrl + alt + cmd - tab : skhd --key "ctrl - f4"
 
+                 alt + cmd - 0x32 : skhd --key "ctrl + alt + cmd - 0x32"
   shift + ctrl + alt + cmd - 0x32 : skhd --key "f14"
 
 ########## MacOS Custom Keyboard Shortcuts #########################################################
