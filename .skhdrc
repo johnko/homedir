@@ -27,8 +27,6 @@
 
 ########## Row Q #########################################################
 
-  shift + ctrl + alt + cmd - w : osascript ~/.osascripts/terminal-brew-prune.scpt
-
           ctrl + alt + cmd - t : osascript ~/.osascripts/toggle-terminal.scpt
                            f15 : osascript ~/.osascripts/toggle-terminal.scpt
 

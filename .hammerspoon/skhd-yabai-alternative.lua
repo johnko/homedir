@@ -109,7 +109,7 @@ hs.hotkey.bind({}, "f14", function()
   sy.movetotopofscreen()
 end)
 
--- sy.setKeyBind({}, "f5", { x = 0, y = 0, w = sy.cols, h = sy.rows })
+sy.setKeyBind(cac,  "8", { x = 0, y = 0, w = sy.cols, h = sy.rows })
 
 sy.setKeyBind(cacs, "h", { x = xBuffer, y = yBuffer, w = wFull, h = hFull })
 
