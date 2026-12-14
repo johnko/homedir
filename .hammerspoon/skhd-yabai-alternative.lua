@@ -28,29 +28,43 @@ end
 -- 23 columns wide for 1 screen
 sy.cols = 23
 
--- Combine specific screens into one bounding box
+-- Combine specific screens into one bounding box, ignoring the Dock
 sy.getMatchingScreensFrame = function()
   local totalFrame = nil
   local count = 0
+
   for _, screen in ipairs(hs.screen.allScreens()) do
     local name = screen:name() or ""
     sy.logger.ef("screen uuid %s", screen:getUUID())
     sy.logger.ef("screen name %s", screen:name())
+
     if name:find("U32") or name:find("Smart") then
       sy.logger.e("found")
-      local f = screen:frame()
+
+      local full = screen:fullFrame()
+      local usable = screen:frame()
+
+      -- Calculate menu bar height by comparing the top Y coordinates
+      local menuBarHeight = usable.y - full.y
+
+      -- Start with fullFrame (ignores the Dock on the right) and trim only the menu bar
+      local f = hs.geometry.rect(full.x, full.y + menuBarHeight, full.w, full.h - menuBarHeight)
+
       totalFrame = totalFrame and totalFrame:union(f) or f
       count = count + 1
     end
   end
+
   if count == 2 then
     -- 45 columns wide for 2 screens
     sy.cols = 45
   end
+
   if count == 3 then
     -- 68 columns wide for 3 screens
     sy.cols = 68
   end
+
   return totalFrame
 end
 sy.totalFrame = sy.getMatchingScreensFrame()
