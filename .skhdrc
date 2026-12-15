@@ -5,7 +5,7 @@
 ########## Mouse #########################################################
 
                             m4 : skhd --key "ctrl - up"
-                            m3 : skhd --key "ctrl - f4"
+                            m3 : osascript ~/.osascripts/cycle-apps.scpt
                      ctrl - m4 : skhd --key "ctrl - left"
                      ctrl - m3 : skhd --key "ctrl - right"
                       alt - m4 : skhd --key "shift + ctrl + alt + cmd - 6"

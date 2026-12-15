@@ -3,8 +3,8 @@ logger = hs.logger.new("MyLocal")
 hs.autoLaunch(true)
 hs.automaticallyCheckForUpdates(false)
 hs.consoleOnTop(false)
-hs.dockIcon(true)
-hs.menuIcon(false)
+hs.dockIcon(false)
+hs.menuIcon(true)
 hs.uploadCrashData(false)
 hs.window.animationDuration = 0
 
