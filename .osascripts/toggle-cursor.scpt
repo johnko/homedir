@@ -1,6 +1,6 @@
 -- https://gist.github.com/timpulver/4753750
 
-set appNameToToggle to "Cursor"
+set appNameToToggle to "Grok Build"
 
 global frontApp, frontAppName, windowTitle
 
