@@ -96,7 +96,6 @@
 # SHIFT FOR TILE MAKES IT SLOW ANIMATION
 
 #                           f4 : open -a "Mission Control" --args 1 # macOS Show Desktop
-#                           f5 : # macOS Toggle StageManager on/off
 #                           f6 : # macOS Turn Do Not Disturb on/off
 #                  shift - f19 : # macOS Emoji & Symbols
 
