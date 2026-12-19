@@ -28,6 +28,18 @@ end
 -- 23 columns wide for 1 screen
 sy.cols = 23
 
+-- 18 rows tall for veritcal screen
+sy.rows = 18
+sy.marginX, sy.marginY = 16, 8
+
+-- Helper to trim only the menu bar from a screen
+local function getUsableFrame(screen)
+  local full = screen:fullFrame()
+  local usable = screen:frame()
+  local menuBarHeight = usable.y - full.y
+  return hs.geometry.rect(full.x, full.y + menuBarHeight, full.w, full.h - menuBarHeight)
+end
+
 -- Combine specific screens into one bounding box, ignoring the Dock
 sy.getMatchingScreensFrame = function()
   local totalFrame = nil
@@ -37,57 +49,64 @@ sy.getMatchingScreensFrame = function()
     local name = screen:name() or ""
     sy.logger.ef("screen uuid %s", screen:getUUID())
     sy.logger.ef("screen name %s", screen:name())
-
     if name:find("U32") or name:find("Smart") then
-      sy.logger.e("found")
-
-      local full = screen:fullFrame()
-      local usable = screen:frame()
-
-      -- Calculate menu bar height by comparing the top Y coordinates
-      local menuBarHeight = usable.y - full.y
-
-      -- Start with fullFrame (ignores the Dock on the right) and trim only the menu bar
-      local f = hs.geometry.rect(full.x, full.y + menuBarHeight, full.w, full.h - menuBarHeight)
-
+      local f = getUsableFrame(screen)
       totalFrame = totalFrame and totalFrame:union(f) or f
       count = count + 1
     end
   end
 
-  if count == 2 then
-    -- 45 columns wide for 2 screens
-    sy.cols = 45
+  -- Fallback to primary screen if no matching displays are connected
+  if not totalFrame then
+    sy.logger.w("No matching screens found; falling back to primary screen")
+    totalFrame = getUsableFrame(hs.screen.primaryScreen())
+    count = 1
   end
 
   if count == 3 then
     -- 68 columns wide for 3 screens
     sy.cols = 68
+  elseif count == 2 then
+    -- 45 columns wide for 2 screens
+    sy.cols = 45
+  else
+    sy.cols = 23
   end
 
   return totalFrame
 end
+
 sy.totalFrame = sy.getMatchingScreensFrame()
 sy.logger.ef("cols: %d" , sy.cols)
-
--- 18 rows tall for veritcal screen
-sy.rows = 18
-sy.marginX, sy.marginY = 16, 8
 
 sy.cellW = sy.totalFrame.w / sy.cols
 sy.cellH = sy.totalFrame.h / sy.rows
 
+sy.updateGrid = function()
+  sy.totalFrame = sy.getMatchingScreensFrame()
+  sy.cellW = sy.totalFrame.w / sy.cols
+  sy.cellH = sy.totalFrame.h / sy.rows
+  sy.logger.ef("Grid updated -> cols: %d, frame: %s", sy.cols, tostring(sy.totalFrame))
+end
+
+-- Initialize on load
+sy.updateGrid()
+
+-- Automatically recalculate when monitors are plugged in or unplugged
+sy.screenWatcher = hs.screen.watcher.new(function()
+  sy.updateGrid()
+end):start()
+
 sy.setFrame = function(cell)
   local win = hs.window.focusedWindow()
-  if not win then return end
-  if win then
-    win:setFrame({
-      x = sy.totalFrame.x + (cell.x * sy.cellW) + (sy.marginX / 2),
-      y = sy.totalFrame.y + (cell.y * sy.cellH) + (sy.marginY / 2),
-      w = (cell.w * sy.cellW) - sy.marginX,
-      h = (cell.h * sy.cellH) - sy.marginY,
-    })
-  end
+  if not win or not sy.totalFrame then return end
+
+  win:setFrame({
+    x = sy.totalFrame.x + (cell.x * sy.cellW) + (sy.marginX / 2),
+    y = sy.totalFrame.y + (cell.y * sy.cellH) + (sy.marginY / 2),
+    w = (cell.w * sy.cellW) - sy.marginX,
+    h = (cell.h * sy.cellH) - sy.marginY,
+  })
 end
 
 sy.setKeyBind = function(modifier, key, grid)
