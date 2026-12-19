@@ -34,6 +34,7 @@
 /.config/cagent/
 /.config/configstore/
 /.config/containers/
+/.config/devops-tools/
 /.config/gcloud/
 /.config/gh/
 /.config/gtk*/
@@ -53,6 +54,8 @@
 /.gk
 /.gnupg/
 /.gradle/
+/.grok/
+/.grokbot/
 /.kube/
 /.lemminx/
 /.lesshst
