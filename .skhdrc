@@ -77,8 +77,8 @@
                               f3 : skhd --key "ctrl - up"
 #                             -- : open -a "Mission Control" --args 2 # macOS Application Expose
 #                             f4 : open -a "Mission Control" --args 1 # macOS Show Desktop
-                              f5 : skhd --key "alt + cmd - 0x2C"
-                        cmd - f5 : skhd --key "cmd - 0x2C"
+                              f5 : skhd --key "alt + cmd - 0x2A"
+                        cmd - f5 : skhd --key "cmd - 0x2A"
                       shift - f5 : skhd --key "shift + cmd - l"
 #                             f6 : # macOS Turn Do Not Disturb on/off
                              f11 : osascript ~/.osascripts/terminal-toggle-sudo.scpt
@@ -100,6 +100,8 @@
 #                  shift - f19 : # macOS Emoji & Symbols
 
 # 0x32 is `
+# 0x2A is \
+# 0x2C is /
 #         ctrl + alt + cmd - 0x32 : # macOS Show Notification Center
 
 #         ctrl + alt + cmd - space : # macOS siri
