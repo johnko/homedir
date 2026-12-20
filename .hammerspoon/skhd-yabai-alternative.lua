@@ -1,4 +1,9 @@
 local sy = {}
+
+local cac = { "cmd", "alt", "ctrl" }
+local cacs = { "cmd", "alt", "ctrl", "shift" }
+local s = { "shift" }
+
 sy.logger = hs.logger.new("sy")
 
 sy.movetotopofscreen = function()
@@ -76,6 +81,155 @@ sy.getMatchingScreensFrame = function()
   return totalFrame
 end
 
+sy.setKeyBind = function(modifier, key, grid)
+  hs.hotkey.bind(modifier, key, function()
+    sy.setFrame(grid)
+  end)
+end
+
+sy.setAllKeyBinds = function()
+  local yBuffer = 1
+  local xBuffer = 2
+  local xHalf = (sy.cols / 2)
+  local wFull = (sy.cols - 4)
+  local wHalf = (wFull / 2)
+  local yHalf = (sy.rows / 2)
+  local hFull = (sy.rows - (yBuffer * 2))
+  local hHalf = (hFull / 2)
+  local yBottomThird = (hFull * 0.75)
+  local hBottomThird = (hFull - yBottomThird + yBuffer)
+  local hBottom2Thirds = (yBottomThird - yBuffer)
+  local wThirdSide = (math.floor(wFull / 3) - 1)
+  local wThirdMiddle = (math.floor(wFull / 3) + 1)
+  local yTopTwoThird = (yBuffer + hBottomThird)
+  local xMiddleThird = (math.floor(wFull / 3) + 2)
+  local x2Thirds = (xMiddleThird * 2)
+
+  hs.hotkey.bind(cac, "r", function()
+    sy.movetotopofscreen()
+  end)
+  hs.hotkey.bind({}, "f14", function()
+    sy.movetotopofscreen()
+  end)
+
+  -- fullscreen
+  sy.setKeyBind(cac,  "8", { x = 0, y = 0, w = sy.cols, h = sy.rows })
+
+  -- bordered fullscreen
+  sy.setKeyBind(cacs, "8", { x = xBuffer, y = yBuffer, w = wFull, h = hFull })
+
+  sy.setKeyBind(cac,  "q", { x = xBuffer, y = yBuffer, w = wHalf, h = hFull })
+  sy.setKeyBind(cac,  "e", { x = xHalf,   y = yBuffer, w = wHalf, h = hFull })
+
+  sy.setKeyBind(cacs, "q", { x = xBuffer, y = yBuffer, w = wHalf, h = hHalf })
+  sy.setKeyBind(cacs, "e", { x = xHalf,   y = yBuffer, w = wHalf, h = hHalf })
+  sy.setKeyBind(cacs, "z", { x = xBuffer, y = yHalf,   w = wHalf, h = hHalf })
+  sy.setKeyBind(cacs, "x", { x = xHalf,   y = yHalf,   w = wHalf, h = hHalf })
+
+  sy.setKeyBind(cacs, "up",    { x = xBuffer, y = yBuffer, w = wFull, h = hHalf })
+  sy.setKeyBind(cacs, "g",     { x = xBuffer, y = yBuffer, w = wFull, h = hHalf })
+  sy.setKeyBind(cacs, "down",  { x = xBuffer, y = yHalf,   w = wFull, h = hHalf })
+  sy.setKeyBind(cacs, "n",     { x = xBuffer, y = yHalf,   w = wFull, h = hHalf })
+  sy.setKeyBind(cacs, "left",  { x = xBuffer, y = yBuffer, w = wHalf, h = hFull })
+  sy.setKeyBind(cacs, "right", { x = xHalf,   y = yBuffer, w = wHalf, h = hFull })
+
+  if sy.cols == 23 then
+    sy.setKeyBind(cac,  "5", { x = xBuffer, y = yBuffer, w = wFull, h = hFull })
+    sy.setKeyBind(cac,  "6", { x = xBuffer, y = yBuffer, w = wFull, h = hFull })
+    sy.setKeyBind(cac,  "h", { x = xBuffer, y = yBuffer, w = wFull, h = hFull })
+    sy.setKeyBind(cac,  "7", { x = xBuffer, y = yBuffer, w = wFull, h = hFull })
+
+    sy.setKeyBind(cacs, "5", { x = xBuffer, y = yBuffer, w = wFull, h = hHalf })
+    sy.setKeyBind(cacs, "6", { x = xBuffer, y = yBuffer, w = wFull, h = hHalf })
+    sy.setKeyBind(cacs, "7", { x = xBuffer, y = yBuffer, w = wFull, h = hHalf })
+
+    sy.setKeyBind(cacs, "t", { x = xBuffer, y = yHalf, w = wFull, h = hHalf })
+    sy.setKeyBind(s,  "f15", { x = xBuffer, y = yHalf, w = wFull, h = hHalf })
+    sy.setKeyBind(cacs, "y", { x = xBuffer, y = yHalf, w = wFull, h = hHalf })
+    sy.setKeyBind(s,  "f16", { x = xBuffer, y = yHalf, w = wFull, h = hHalf })
+    sy.setKeyBind(cacs, "u", { x = xBuffer, y = yHalf, w = wFull, h = hHalf })
+    sy.setKeyBind(s,  "f17", { x = xBuffer, y = yHalf, w = wFull, h = hHalf })
+
+    sy.setKeyBind(cacs, "j", { x = xBuffer, y = yBuffer,   w = wFull, h = hBottom2Thirds })
+    sy.setKeyBind(cacs, "k", { x = xBuffer, y = yBuffer,   w = wFull, h = hBottom2Thirds })
+    sy.setKeyBind(cacs, "l", { x = xBuffer, y = yBuffer,   w = wFull, h = hBottom2Thirds })
+    sy.setKeyBind(cacs, "c", { x = xBuffer, y = yTopTwoThird, w = wFull, h = hBottom2Thirds })
+    sy.setKeyBind(cacs, "v", { x = xBuffer, y = yTopTwoThird, w = wFull, h = hBottom2Thirds })
+    sy.setKeyBind(cacs, "b", { x = xBuffer, y = yTopTwoThird, w = wFull, h = hBottom2Thirds })
+
+    sy.setKeyBind(cacs, "f", { x = xBuffer, y = yBuffer, w = wFull, h = hBottomThird })
+    sy.setKeyBind(cacs, "m", { x = xBuffer, y = yBuffer, w = wFull, h = hBottomThird })
+    sy.setKeyBind(cacs, "p", { x = xBuffer, y = yBuffer, w = wFull, h = hBottomThird })
+
+    -- 1/1 x 2/3
+    sy.setKeyBind(cacs, "h", { x = xBuffer, y = yTopTwoThird, w = wFull, h = hBottom2Thirds })
+  end
+
+  if sy.cols == 45 then
+    sy.setKeyBind(cac,  "5", { x = xBuffer, y = yBuffer, w = wHalf, h = hFull })
+    sy.setKeyBind(cac,  "6", { x = xBuffer, y = yBuffer, w = wHalf, h = hFull })
+    sy.setKeyBind(cac,  "h", { x = xBuffer, y = yBuffer, w = wHalf, h = hFull })
+    sy.setKeyBind(cac,  "7", { x = xHalf,   y = yBuffer, w = wHalf, h = hFull })
+
+    sy.setKeyBind(cacs, "5", { x = xBuffer, y = yBuffer, w = wHalf, h = hHalf })
+    sy.setKeyBind(cacs, "6", { x = xBuffer, y = yBuffer, w = wHalf, h = hHalf })
+    sy.setKeyBind(cacs, "7", { x = xHalf,   y = yBuffer, w = wHalf, h = hHalf })
+
+    sy.setKeyBind(cacs, "t", { x = xBuffer, y = yHalf, w = wHalf, h = hHalf })
+    sy.setKeyBind(s,  "f15", { x = xBuffer, y = yHalf, w = wHalf, h = hHalf })
+    sy.setKeyBind(cacs, "y", { x = xBuffer, y = yHalf, w = wHalf, h = hHalf })
+    sy.setKeyBind(s,  "f16", { x = xBuffer, y = yHalf, w = wHalf, h = hHalf })
+    sy.setKeyBind(cacs, "u", { x = xHalf,   y = yHalf, w = wHalf, h = hHalf })
+    sy.setKeyBind(s,  "f17", { x = xHalf,   y = yHalf, w = wHalf, h = hHalf })
+
+    sy.setKeyBind(cacs, "j", { x = xBuffer, y = yBuffer,   w = wHalf, h = hBottom2Thirds })
+    sy.setKeyBind(cacs, "k", { x = xBuffer, y = yBuffer,   w = wHalf, h = hBottom2Thirds })
+    sy.setKeyBind(cacs, "l", { x = xHalf,   y = yBuffer,   w = wHalf, h = hBottom2Thirds })
+    sy.setKeyBind(cacs, "c", { x = xBuffer, y = yTopTwoThird, w = wHalf, h = hBottom2Thirds })
+    sy.setKeyBind(cacs, "v", { x = xBuffer, y = yTopTwoThird, w = wHalf, h = hBottom2Thirds })
+    sy.setKeyBind(cacs, "b", { x = xHalf,   y = yTopTwoThird, w = wHalf, h = hBottom2Thirds })
+
+    sy.setKeyBind(cacs, "f", { x = xBuffer, y = yBuffer, w = wHalf, h = hBottomThird })
+    sy.setKeyBind(cacs, "m", { x = xBuffer, y = yBuffer, w = wHalf, h = hBottomThird })
+    sy.setKeyBind(cacs, "p", { x = xHalf,   y = yBuffer, w = wHalf, h = hBottomThird })
+
+    -- 2/2 x 2/3
+    sy.setKeyBind(cacs, "h", { x = xBuffer, y = yTopTwoThird, w = wFull, h = hBottom2Thirds })
+  end
+
+  if sy.cols == 68 then
+    sy.setKeyBind(cac,  "5", { x = xBuffer,      y = yBuffer, w = wThirdSide,   h = hFull })
+    sy.setKeyBind(cac,  "6", { x = xMiddleThird, y = yBuffer, w = wThirdMiddle, h = hFull })
+    sy.setKeyBind(cac,  "h", { x = xMiddleThird, y = yBuffer, w = wThirdMiddle, h = hFull })
+    sy.setKeyBind(cac,  "7", { x = x2Thirds,     y = yBuffer, w = wThirdSide,   h = hFull })
+
+    sy.setKeyBind(cacs, "5", { x = xBuffer,      y = yBuffer, w = wThirdSide,   h = hHalf })
+    sy.setKeyBind(cacs, "6", { x = xMiddleThird, y = yBuffer, w = wThirdMiddle, h = hHalf })
+    sy.setKeyBind(cacs, "7", { x = x2Thirds,     y = yBuffer, w = wThirdSide,   h = hHalf })
+
+    sy.setKeyBind(cacs, "t", { x = xBuffer,      y = yHalf, w = wThirdSide,   h = hHalf })
+    sy.setKeyBind(s,  "f15", { x = xBuffer,      y = yHalf, w = wThirdSide,   h = hHalf })
+    sy.setKeyBind(cacs, "y", { x = xMiddleThird, y = yHalf, w = wThirdMiddle, h = hHalf })
+    sy.setKeyBind(s,  "f16", { x = xMiddleThird, y = yHalf, w = wThirdMiddle, h = hHalf })
+    sy.setKeyBind(cacs, "u", { x = x2Thirds,     y = yHalf, w = wThirdSide,   h = hHalf })
+    sy.setKeyBind(s,  "f17", { x = x2Thirds,     y = yHalf, w = wThirdSide,   h = hHalf })
+
+    sy.setKeyBind(cacs, "j", { x = xBuffer,      y = yBuffer,   w = wThirdSide,   h = hBottom2Thirds })
+    sy.setKeyBind(cacs, "k", { x = xMiddleThird, y = yBuffer,   w = wThirdMiddle, h = hBottom2Thirds })
+    sy.setKeyBind(cacs, "l", { x = x2Thirds,     y = yBuffer,   w = wThirdSide,   h = hBottom2Thirds })
+    sy.setKeyBind(cacs, "c", { x = xBuffer,      y = yTopTwoThird, w = wThirdSide,   h = hBottom2Thirds })
+    sy.setKeyBind(cacs, "v", { x = xMiddleThird, y = yTopTwoThird, w = wThirdMiddle, h = hBottom2Thirds })
+    sy.setKeyBind(cacs, "b", { x = x2Thirds,     y = yTopTwoThird, w = wThirdSide,   h = hBottom2Thirds })
+
+    sy.setKeyBind(cacs, "f", { x = xBuffer,      y = yBuffer, w = wThirdSide,   h = hBottomThird })
+    sy.setKeyBind(cacs, "m", { x = xMiddleThird, y = yBuffer, w = wThirdMiddle, h = hBottomThird })
+    sy.setKeyBind(cacs, "p", { x = x2Thirds,     y = yBuffer, w = wThirdSide,   h = hBottomThird })
+
+    -- 2/3 x 2/3
+    sy.setKeyBind(cacs, "h", { x = xBuffer, y = yTopTwoThird, w = (wThirdSide + wThirdMiddle), h = hBottom2Thirds })
+  end
+end
+
 sy.totalFrame = sy.getMatchingScreensFrame()
 sy.logger.ef("cols: %d" , sy.cols)
 
@@ -87,6 +241,7 @@ sy.updateGrid = function()
   sy.cellW = sy.totalFrame.w / sy.cols
   sy.cellH = sy.totalFrame.h / sy.rows
   sy.logger.ef("Grid updated -> cols: %d, frame: %s", sy.cols, tostring(sy.totalFrame))
+  sy.setAllKeyBinds()
 end
 
 -- Initialize on load
@@ -107,154 +262,4 @@ sy.setFrame = function(cell)
     w = (cell.w * sy.cellW) - sy.marginX,
     h = (cell.h * sy.cellH) - sy.marginY,
   })
-end
-
-sy.setKeyBind = function(modifier, key, grid)
-  hs.hotkey.bind(modifier, key, function()
-    sy.setFrame(grid)
-  end)
-end
-
-local cac = { "cmd", "alt", "ctrl" }
-local cacs = { "cmd", "alt", "ctrl", "shift" }
-local s = { "shift" }
-local yBuffer = 1
-local xBuffer = 2
-local xHalf = (sy.cols / 2)
-local wFull = (sy.cols - 4)
-local wHalf = (wFull / 2)
-local yHalf = (sy.rows / 2)
-local hFull = (sy.rows - (yBuffer * 2))
-local hHalf = (hFull / 2)
-local yBottomThird = (hFull * 0.75)
-local hBottomThird = (hFull - yBottomThird + yBuffer)
-local hBottom2Thirds = (yBottomThird - yBuffer)
-local wThirdSide = (math.floor(wFull / 3) - 1)
-local wThirdMiddle = (math.floor(wFull / 3) + 1)
-local yTopTwoThird = (yBuffer + hBottomThird)
-local xMiddleThird = (math.floor(wFull / 3) + 2)
-local x2Thirds = (xMiddleThird * 2)
-
-hs.hotkey.bind(cac, "r", function()
-  sy.movetotopofscreen()
-end)
-hs.hotkey.bind({}, "f14", function()
-  sy.movetotopofscreen()
-end)
-
--- fullscreen
-sy.setKeyBind(cac,  "8", { x = 0, y = 0, w = sy.cols, h = sy.rows })
-
--- bordered fullscreen
-sy.setKeyBind(cacs, "8", { x = xBuffer, y = yBuffer, w = wFull, h = hFull })
-
-sy.setKeyBind(cac,  "q", { x = xBuffer, y = yBuffer, w = wHalf, h = hFull })
-sy.setKeyBind(cac,  "e", { x = xHalf,   y = yBuffer, w = wHalf, h = hFull })
-
-sy.setKeyBind(cacs, "q", { x = xBuffer, y = yBuffer, w = wHalf, h = hHalf })
-sy.setKeyBind(cacs, "e", { x = xHalf,   y = yBuffer, w = wHalf, h = hHalf })
-sy.setKeyBind(cacs, "z", { x = xBuffer, y = yHalf,   w = wHalf, h = hHalf })
-sy.setKeyBind(cacs, "x", { x = xHalf,   y = yHalf,   w = wHalf, h = hHalf })
-
-sy.setKeyBind(cacs, "up",    { x = xBuffer, y = yBuffer, w = wFull, h = hHalf })
-sy.setKeyBind(cacs, "g",     { x = xBuffer, y = yBuffer, w = wFull, h = hHalf })
-sy.setKeyBind(cacs, "down",  { x = xBuffer, y = yHalf,   w = wFull, h = hHalf })
-sy.setKeyBind(cacs, "n",     { x = xBuffer, y = yHalf,   w = wFull, h = hHalf })
-sy.setKeyBind(cacs, "left",  { x = xBuffer, y = yBuffer, w = wHalf, h = hFull })
-sy.setKeyBind(cacs, "right", { x = xHalf,   y = yBuffer, w = wHalf, h = hFull })
-
-if sy.cols == 23 then
-  sy.setKeyBind(cac,  "5", { x = xBuffer, y = yBuffer, w = wFull, h = hFull })
-  sy.setKeyBind(cac,  "6", { x = xBuffer, y = yBuffer, w = wFull, h = hFull })
-  sy.setKeyBind(cac,  "h", { x = xBuffer, y = yBuffer, w = wFull, h = hFull })
-  sy.setKeyBind(cac,  "7", { x = xBuffer, y = yBuffer, w = wFull, h = hFull })
-
-  sy.setKeyBind(cacs, "5", { x = xBuffer, y = yBuffer, w = wFull, h = hHalf })
-  sy.setKeyBind(cacs, "6", { x = xBuffer, y = yBuffer, w = wFull, h = hHalf })
-  sy.setKeyBind(cacs, "7", { x = xBuffer, y = yBuffer, w = wFull, h = hHalf })
-
-  sy.setKeyBind(cacs, "t", { x = xBuffer, y = yHalf, w = wFull, h = hHalf })
-  sy.setKeyBind(s,  "f15", { x = xBuffer, y = yHalf, w = wFull, h = hHalf })
-  sy.setKeyBind(cacs, "y", { x = xBuffer, y = yHalf, w = wFull, h = hHalf })
-  sy.setKeyBind(s,  "f16", { x = xBuffer, y = yHalf, w = wFull, h = hHalf })
-  sy.setKeyBind(cacs, "u", { x = xBuffer, y = yHalf, w = wFull, h = hHalf })
-  sy.setKeyBind(s,  "f17", { x = xBuffer, y = yHalf, w = wFull, h = hHalf })
-
-  sy.setKeyBind(cacs, "j", { x = xBuffer, y = yBuffer,   w = wFull, h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "k", { x = xBuffer, y = yBuffer,   w = wFull, h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "l", { x = xBuffer, y = yBuffer,   w = wFull, h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "c", { x = xBuffer, y = yTopTwoThird, w = wFull, h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "v", { x = xBuffer, y = yTopTwoThird, w = wFull, h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "b", { x = xBuffer, y = yTopTwoThird, w = wFull, h = hBottom2Thirds })
-
-  sy.setKeyBind(cacs, "f", { x = xBuffer, y = yBuffer, w = wFull, h = hBottomThird })
-  sy.setKeyBind(cacs, "m", { x = xBuffer, y = yBuffer, w = wFull, h = hBottomThird })
-  sy.setKeyBind(cacs, "p", { x = xBuffer, y = yBuffer, w = wFull, h = hBottomThird })
-
-  -- 1/1 x 2/3
-  sy.setKeyBind(cacs, "h", { x = xBuffer, y = yTopTwoThird, w = wFull, h = hBottom2Thirds })
-end
-
-if sy.cols == 45 then
-  sy.setKeyBind(cac,  "5", { x = xBuffer, y = yBuffer, w = wHalf, h = hFull })
-  sy.setKeyBind(cac,  "6", { x = xBuffer, y = yBuffer, w = wHalf, h = hFull })
-  sy.setKeyBind(cac,  "h", { x = xBuffer, y = yBuffer, w = wHalf, h = hFull })
-  sy.setKeyBind(cac,  "7", { x = xHalf,   y = yBuffer, w = wHalf, h = hFull })
-
-  sy.setKeyBind(cacs, "5", { x = xBuffer, y = yBuffer, w = wHalf, h = hHalf })
-  sy.setKeyBind(cacs, "6", { x = xBuffer, y = yBuffer, w = wHalf, h = hHalf })
-  sy.setKeyBind(cacs, "7", { x = xHalf,   y = yBuffer, w = wHalf, h = hHalf })
-
-  sy.setKeyBind(cacs, "t", { x = xBuffer, y = yHalf, w = wHalf, h = hHalf })
-  sy.setKeyBind(s,  "f15", { x = xBuffer, y = yHalf, w = wHalf, h = hHalf })
-  sy.setKeyBind(cacs, "y", { x = xBuffer, y = yHalf, w = wHalf, h = hHalf })
-  sy.setKeyBind(s,  "f16", { x = xBuffer, y = yHalf, w = wHalf, h = hHalf })
-  sy.setKeyBind(cacs, "u", { x = xHalf,   y = yHalf, w = wHalf, h = hHalf })
-  sy.setKeyBind(s,  "f17", { x = xHalf,   y = yHalf, w = wHalf, h = hHalf })
-
-  sy.setKeyBind(cacs, "j", { x = xBuffer, y = yBuffer,   w = wHalf, h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "k", { x = xBuffer, y = yBuffer,   w = wHalf, h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "l", { x = xHalf,   y = yBuffer,   w = wHalf, h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "c", { x = xBuffer, y = yTopTwoThird, w = wHalf, h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "v", { x = xBuffer, y = yTopTwoThird, w = wHalf, h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "b", { x = xHalf,   y = yTopTwoThird, w = wHalf, h = hBottom2Thirds })
-
-  sy.setKeyBind(cacs, "f", { x = xBuffer, y = yBuffer, w = wHalf, h = hBottomThird })
-  sy.setKeyBind(cacs, "m", { x = xBuffer, y = yBuffer, w = wHalf, h = hBottomThird })
-  sy.setKeyBind(cacs, "p", { x = xHalf,   y = yBuffer, w = wHalf, h = hBottomThird })
-
-  -- 2/2 x 2/3
-  sy.setKeyBind(cacs, "h", { x = xBuffer, y = yTopTwoThird, w = wFull, h = hBottom2Thirds })
-end
-
-if sy.cols == 68 then
-  sy.setKeyBind(cac,  "5", { x = xBuffer,      y = yBuffer, w = wThirdSide,   h = hFull })
-  sy.setKeyBind(cac,  "6", { x = xMiddleThird, y = yBuffer, w = wThirdMiddle, h = hFull })
-  sy.setKeyBind(cac,  "h", { x = xMiddleThird, y = yBuffer, w = wThirdMiddle, h = hFull })
-  sy.setKeyBind(cac,  "7", { x = x2Thirds,     y = yBuffer, w = wThirdSide,   h = hFull })
-
-  sy.setKeyBind(cacs, "5", { x = xBuffer,      y = yBuffer, w = wThirdSide,   h = hHalf })
-  sy.setKeyBind(cacs, "6", { x = xMiddleThird, y = yBuffer, w = wThirdMiddle, h = hHalf })
-  sy.setKeyBind(cacs, "7", { x = x2Thirds,     y = yBuffer, w = wThirdSide,   h = hHalf })
-
-  sy.setKeyBind(cacs, "t", { x = xBuffer,      y = yHalf, w = wThirdSide,   h = hHalf })
-  sy.setKeyBind(s,  "f15", { x = xBuffer,      y = yHalf, w = wThirdSide,   h = hHalf })
-  sy.setKeyBind(cacs, "y", { x = xMiddleThird, y = yHalf, w = wThirdMiddle, h = hHalf })
-  sy.setKeyBind(s,  "f16", { x = xMiddleThird, y = yHalf, w = wThirdMiddle, h = hHalf })
-  sy.setKeyBind(cacs, "u", { x = x2Thirds,     y = yHalf, w = wThirdSide,   h = hHalf })
-  sy.setKeyBind(s,  "f17", { x = x2Thirds,     y = yHalf, w = wThirdSide,   h = hHalf })
-
-  sy.setKeyBind(cacs, "j", { x = xBuffer,      y = yBuffer,   w = wThirdSide,   h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "k", { x = xMiddleThird, y = yBuffer,   w = wThirdMiddle, h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "l", { x = x2Thirds,     y = yBuffer,   w = wThirdSide,   h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "c", { x = xBuffer,      y = yTopTwoThird, w = wThirdSide,   h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "v", { x = xMiddleThird, y = yTopTwoThird, w = wThirdMiddle, h = hBottom2Thirds })
-  sy.setKeyBind(cacs, "b", { x = x2Thirds,     y = yTopTwoThird, w = wThirdSide,   h = hBottom2Thirds })
-
-  sy.setKeyBind(cacs, "f", { x = xBuffer,      y = yBuffer, w = wThirdSide,   h = hBottomThird })
-  sy.setKeyBind(cacs, "m", { x = xMiddleThird, y = yBuffer, w = wThirdMiddle, h = hBottomThird })
-  sy.setKeyBind(cacs, "p", { x = x2Thirds,     y = yBuffer, w = wThirdSide,   h = hBottomThird })
-
-  -- 2/3 x 2/3
-  sy.setKeyBind(cacs, "h", { x = xBuffer, y = yTopTwoThird, w = (wThirdSide + wThirdMiddle), h = hBottom2Thirds })
 end
