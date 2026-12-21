@@ -5,14 +5,14 @@ ACTION="${1:-install}"
 CHANNEL="2026.1/beta"
 OSD_DEVICE="/dev/nvme0n1p4"
 MANIFEST_FILE="$HOME/sunbeam-manifest.yaml"
-VAULT_DIR="$HOME/.sunbeam-vault"
+VAULT_DIR="$HOME/sunbeam-vault"
 UNSEAL_KEY_FILE="$VAULT_DIR/unseal-key-1"
 ROOT_TOKEN_FILE="$VAULT_DIR/root-token"
 
 # snap info openstack
 
-if ! command -v snap; then
-  echo "ERROR: snap not found"
+if ! command -v snap >/dev/null 2>&1; then
+  echo "ERROR: snap not found" >&2
   exit 1
 fi
 
@@ -23,13 +23,32 @@ unseal_vault() {
   fi
   sg snap_daemon -c "
     set -euxo pipefail
-    cat \"$UNSEAL_KEY_FILE\" | sunbeam vault unseal -
+    sunbeam vault unseal < \"$UNSEAL_KEY_FILE\"
   "
+}
+
+destroy_cluster() {
+  sudo snap remove --purge openstack juju microceph microovn k8s openstack-hypervisor || true
+
+  if command -v lxc >/dev/null 2>&1; then
+    FINGERPRINT=$(lxc config trust list --format csv | awk -F, '$2=="juju"{print $4}' || true)
+    if [[ -n "$FINGERPRINT" ]]; then
+      lxc config trust remove "$FINGERPRINT" || true
+    fi
+  fi
+
+  rm -rf "$HOME/.local/share/openstack" "$HOME/.local/share/juju" "$MANIFEST_FILE"
+  if [[ -b "$OSD_DEVICE" ]]; then
+    sudo wipefs -a "$OSD_DEVICE" || true
+  fi
 }
 
 set -x
 
-if [[ "$ACTION" == "install" ]]; then
+if [[ "$ACTION" == "destroy" ]]; then
+  destroy_cluster
+
+elif [[ "$ACTION" == "install" ]]; then
   # 1. Install Sunbeam directly on the target channel
   sudo snap install openstack --channel="$CHANNEL"
 
@@ -43,7 +62,8 @@ core:
   config:
     microceph_config:
       $NODE_FQDN:
-        osd_devices: $OSD_DEVICE
+        osd_devices:
+          - $OSD_DEVICE
 EOF
 
   # 4. Bootstrap with manifest, configure, enable Vault + Barbican, and create encrypted volume type
@@ -64,8 +84,8 @@ EOF
     chmod 600 \"$UNSEAL_KEY_FILE\" \"$ROOT_TOKEN_FILE\"
 
     # Unseal Vault and authorize the Vault charm
-    cat \"$UNSEAL_KEY_FILE\" | sunbeam vault unseal -
-    cat \"$ROOT_TOKEN_FILE\" | sunbeam vault authorize-charm -
+    sunbeam vault unseal < \"$UNSEAL_KEY_FILE\"
+    sunbeam vault authorize-charm < \"$ROOT_TOKEN_FILE\"
 
     # Enable Secrets (Barbican) to wire up Cinder & Nova encryption
     sunbeam enable secrets
@@ -109,6 +129,6 @@ elif [[ "$ACTION" == "unseal" ]]; then
   unseal_vault
 
 else
-  echo "Usage: $0 [install|upgrade|unseal]" >&2
+  echo "Usage: $0 [install|upgrade|unseal|destroy]" >&2
   exit 1
 fi
