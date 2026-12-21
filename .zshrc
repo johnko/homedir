@@ -55,7 +55,7 @@ zstyle :prompt:pure:virtualenv color '#FF8000'
 # Curated list of bright, high-contrast 256-color codes
 local -a bright_colors=(
   9 10 11 12 13 14          # Standard bright ANSI (red, green, yellow, blue, magenta, cyan)
-  39 45 51                  # Bright sky blues & cyans
+  39 51                  # Bright sky blues & cyans
   46 82 118 154             # Bright lime & neon greens
   196 202 208 214 220 226   # Bright reds, oranges & yellows
   199 205 213 171 141 147   # Bright pinks, magentas & lavenders
