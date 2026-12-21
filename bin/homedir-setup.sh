@@ -18,6 +18,8 @@ if [[ -e homedir ]]; then
   rm -fr homedir
 fi
 
+git pull
+
 MY_FILES="
 .zshrc
 .bash_aliases
