@@ -1,4 +1,5 @@
 {
+  "chat.disableAIFeatures": true,
   "chat.titleBar.openInAgentsWindow.enabled": false,
   "chat.titleBar.signIn.enabled": false,
   "diffEditor.ignoreTrimWhitespace": false,
@@ -32,6 +33,9 @@
   "search.searchEditor.defaultNumberOfContextLines": 3,
   "search.showLineNumbers": true,
   "search.smartCase": true,
+  "settingsSync.ignoredExtensions": [
+    "github.copilot-chat"
+  ],
   "task.quickOpen.skip": true,
   "telemetry.editStats.enabled": false,
   "telemetry.feedback.enabled": false,
@@ -46,6 +50,7 @@
   "window.commandCenter": false,
   "window.confirmBeforeClose": "keyboardOnly",
   "window.confirmSaveUntitledWorkspace": false,
+  "window.density.layout": "compact",
   "window.openFilesInNewWindow": "default",
   "window.openFoldersInNewWindow": "on",
   "window.openWithoutArgumentsInNewWindow": "on",
