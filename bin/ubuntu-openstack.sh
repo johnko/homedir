@@ -3,9 +3,13 @@ set -euo pipefail
 
 ACTION="${1:-install}"
 CHANNEL="2026.1/beta"
+OSD_DEVICE="/dev/nvme0n1p4"
+MANIFEST_FILE="$HOME/.sunbeam-manifest.yaml"
 VAULT_DIR="$HOME/.sunbeam-vault"
 UNSEAL_KEY_FILE="$VAULT_DIR/unseal-key-1"
 ROOT_TOKEN_FILE="$VAULT_DIR/root-token"
+
+# snap info openstack
 
 if ! command -v snap; then
   echo "ERROR: snap not found"
@@ -26,19 +30,26 @@ unseal_vault() {
 set -x
 
 if [[ "$ACTION" == "install" ]]; then
-  # snap info openstack
-
   # 1. Install Sunbeam directly on the target channel
   sudo snap install openstack --channel="$CHANNEL"
 
   # 2. Prepare the machine
   sunbeam prepare-node-script --bootstrap | bash -x
 
-  # 3. Bootstrap, configure, enable Vault + Barbican, and create encrypted volume type
+  # 3. Generate deployment manifest pinning MicroCeph to /dev/nvme0n1p4
+  NODE_FQDN="$(hostname -f)"
+  cat <<EOF > "$MANIFEST_FILE"
+deployment:
+  microceph_config:
+    $NODE_FQDN:
+      osd_devices: $OSD_DEVICE
+EOF
+
+  # 4. Bootstrap with manifest, configure, enable Vault + Barbican, and create encrypted volume type
   sg snap_daemon -c "
     set -euxo pipefail
 
-    sunbeam cluster bootstrap --accept-defaults --role control,compute,storage
+    sunbeam cluster bootstrap --accept-defaults --role control,compute,storage --manifest \"$MANIFEST_FILE\"
     sunbeam configure --accept-defaults --openrc demo-openrc
 
     # Enable and initialize Vault (1 key share, threshold 1)
@@ -71,11 +82,10 @@ if [[ "$ACTION" == "install" ]]; then
       --encryption-control-location front-end
   "
 
-  # 4. Optional: launch a test instance
+  # 5. Optional: launch a test instance
   # sg snap_daemon -c "sunbeam launch ubuntu --name test"
 
 elif [[ "$ACTION" == "upgrade" ]]; then
-  # 1. Unhold (ignore error if not held) and refresh snap
   sudo snap unhold openstack || true
   sudo snap refresh openstack --channel="$CHANNEL"
 
@@ -93,8 +103,10 @@ elif [[ "$ACTION" == "upgrade" ]]; then
     sunbeam cluster refresh ingress
     sunbeam cluster refresh
   "
+
 elif [[ "$ACTION" == "unseal" ]]; then
   unseal_vault
+
 else
   echo "Usage: $0 [install|upgrade|unseal]" >&2
   exit 1
