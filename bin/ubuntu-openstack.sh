@@ -41,6 +41,12 @@ destroy_cluster() {
   if [[ -b "$OSD_DEVICE" ]]; then
     sudo wipefs -a "$OSD_DEVICE" || true
   fi
+
+  sudo systemctl stop 'jujud-*' 2>/dev/null || true
+  sudo systemctl disable 'jujud-*' 2>/dev/null || true
+  sudo rm -f /etc/systemd/system/jujud-* /lib/systemd/system/jujud-*
+  sudo systemctl daemon-reload
+
 }
 
 set -x
