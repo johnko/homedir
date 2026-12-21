@@ -1,8 +1,14 @@
 #!/usr/bin/env bash
 set -eo pipefail
 
-# https://developer.apple.com/documentation/xcode/installing-the-command-line-tools/
-GIT_BIN="/Library/Developer/CommandLineTools/usr/bin/git"
+if [[ -e "/Library/Developer/CommandLineTools/usr/bin/git" ]]; then
+  # https://developer.apple.com/documentation/xcode/installing-the-command-line-tools/
+  GIT_BIN="/Library/Developer/CommandLineTools/usr/bin/git"
+elif [[ -e "/usr/bin/git" ]]; then
+  GIT_BIN="/usr/bin/git"
+else
+  GIT_BIN="git"
+fi
 
 exit_error() {
   echo "ERROR: detected running in cursor. Aborting."
