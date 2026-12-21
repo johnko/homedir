@@ -58,7 +58,7 @@ local -a bright_colors=(
   39 51                  # Bright sky blues & cyans
   46 82 118 154             # Bright lime & neon greens
   196 202 208 214 220 226   # Bright reds, oranges & yellows
-  199 205 213 171 141 147   # Bright pinks, magentas & lavenders
+  199 213 171 141 147   # Bright pinks, magentas & lavenders
 )
 
 # Helper function to pick a deterministic bright color from any string
