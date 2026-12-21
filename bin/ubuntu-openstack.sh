@@ -4,7 +4,7 @@ set -euo pipefail
 ACTION="${1:-install}"
 CHANNEL="2026.1/beta"
 OSD_DEVICE="/dev/nvme0n1p4"
-MANIFEST_FILE="$HOME/.sunbeam-manifest.yaml"
+MANIFEST_FILE="$HOME/sunbeam-manifest.yaml"
 VAULT_DIR="$HOME/.sunbeam-vault"
 UNSEAL_KEY_FILE="$VAULT_DIR/unseal-key-1"
 ROOT_TOKEN_FILE="$VAULT_DIR/root-token"
