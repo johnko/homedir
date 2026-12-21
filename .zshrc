@@ -46,21 +46,31 @@ autoload -U promptinit; promptinit
 PURE_CMD_MAX_EXEC_TIME=-1
 zstyle :prompt:pure:execution_time color '#000000'
 zstyle :prompt:pure:git:branch color '#FF8000'
+zstyle :prompt:pure:git:stash show yes
 zstyle :prompt:pure:path color cyan
 zstyle :prompt:pure:prompt:continuation color yellow
 zstyle :prompt:pure:prompt:success color green
 zstyle :prompt:pure:virtualenv color '#FF8000'
 
-# Generates a deterministic 256-color index (between 30 and 230) from the username
-local user_hash=$(( $(print -rn -- "$USERNAME" | cksum | awk '{print $1}') % 200 + 30 ))
-zstyle :prompt:pure:user color "$user_hash"
+# Curated list of bright, high-contrast 256-color codes
+local -a bright_colors=(
+  9 10 11 12 13 14          # Standard bright ANSI (red, green, yellow, blue, magenta, cyan)
+  39 45 51                  # Bright sky blues & cyans
+  46 82 118 154             # Bright lime & neon greens
+  196 202 208 214 220 226   # Bright reds, oranges & yellows
+  199 205 213 171 141 147   # Bright pinks, magentas & lavenders
+)
 
-# Generates a deterministic 256-color index (between 30 and 230) from the hostname
-local host_hash=$(( $(print -rn -- "${HOST%%.*}" | cksum | awk '{print $1}') % 200 + 30 ))
-zstyle :prompt:pure:host color "$host_hash"
+# Helper function to pick a deterministic bright color from any string
+_pure_bright_color() {
+  local hash=$(print -rn -- "$1" | cksum | awk '{print $1}')
+  # Zsh arrays are 1-indexed
+  echo "${bright_colors[$(( (hash % ${#bright_colors}) + 1 ))]}"
+}
 
-# turn on git stash status
-zstyle :prompt:pure:git:stash show yes
+# Apply to host and user before loading prompt pure
+zstyle :prompt:pure:host color "$(_pure_bright_color "${HOST%%.*}")"
+zstyle :prompt:pure:user color "$(_pure_bright_color "$USERNAME")"
 
 # Force Pure to always show user@host
 export SSH_CONNECTION=1
