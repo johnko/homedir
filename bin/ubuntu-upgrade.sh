@@ -15,3 +15,5 @@ sudo apt list --upgradable
 sudo apt upgrade
 
 sudo apy full-upgrade
+
+sudo apt autoremove
