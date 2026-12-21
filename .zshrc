@@ -51,10 +51,20 @@ zstyle :prompt:pure:prompt:continuation color yellow
 zstyle :prompt:pure:prompt:success color green
 zstyle :prompt:pure:virtualenv color '#FF8000'
 
+# Generates a deterministic 256-color index (between 30 and 230) from the username
+local user_hash=$(( $(print -rn -- "$USERNAME" | cksum | awk '{print $1}') % 200 + 30 ))
+zstyle :prompt:pure:user color "$user_hash"
+
+# Generates a deterministic 256-color index (between 30 and 230) from the hostname
+local host_hash=$(( $(print -rn -- "${HOST%%.*}" | cksum | awk '{print $1}') % 200 + 30 ))
+zstyle :prompt:pure:host color "$host_hash"
+
 # turn on git stash status
 zstyle :prompt:pure:git:stash show yes
 
-SSH_CONNECTION= prompt pure
+# Force Pure to always show user@host
+export SSH_CONNECTION=1
+prompt pure
 
 ##########
 # Plugins from https://github.com/unixorn/awesome-zsh-plugins#plugins
@@ -120,10 +130,6 @@ fi
 # if [ -n "$free_memory" ]; then
 #   PROMPT=" %F{magenta}$free_memory"$PROMPT
 # fi
-
-##########
-# user@hostname in case ssh in
-PROMPT=" %F{magenta}%n%F{black}@%F{white}%m"$PROMPT
 
 ##########
 # Time on left
