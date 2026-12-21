@@ -61,9 +61,11 @@ local -a bright_colors=(
 
 # Helper function to pick a deterministic bright color from any string
 _pure_bright_color() {
-  local hash=$(print -rn -- "$1" | cksum | awk '{print $1}')
+  local first_char="${1[1]}"
+  local code=$(( #first_char ))
+  # local hash=$(print -rn -- "$1" | cksum | awk '{print $1}')
   # Zsh arrays are 1-indexed
-  echo "${bright_colors[$(( (hash % ${#bright_colors}) + 1 ))]}"
+  echo "${bright_colors[$(( (code % ${#bright_colors}) + 1 ))]}"
 }
 
 # Apply to host and user before loading prompt pure
