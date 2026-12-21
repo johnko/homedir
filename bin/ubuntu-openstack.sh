@@ -30,13 +30,6 @@ unseal_vault() {
 destroy_cluster() {
   sudo snap remove --purge openstack juju microceph microovn k8s openstack-hypervisor || true
 
-  if command -v lxc >/dev/null 2>&1; then
-    FINGERPRINT=$(lxc config trust list --format csv | awk -F, '$2=="juju"{print $4}' || true)
-    if [[ -n "$FINGERPRINT" ]]; then
-      lxc config trust remove "$FINGERPRINT" || true
-    fi
-  fi
-
   rm -rf "$HOME/.local/share/openstack" "$HOME/.local/share/juju" "$MANIFEST_FILE"
   if [[ -b "$OSD_DEVICE" ]]; then
     sudo wipefs -a "$OSD_DEVICE" || true
@@ -47,6 +40,16 @@ destroy_cluster() {
   sudo rm -f /etc/systemd/system/jujud-* /lib/systemd/system/jujud-*
   sudo systemctl daemon-reload
 
+  sudo rm -rf /var/lib/juju /var/log/juju /run/juju
+
+  if command -v lxc >/dev/null 2>&1; then
+    for c in $(lxc list --format csv -c n | grep '^juju-' || true); do
+      lxc delete --force "$c"
+    done
+    for f in $(lxc config trust list --format csv | awk -F, '$2=="juju"{print $4}' || true); do
+      lxc config trust remove "$f"
+    done
+  fi
 }
 
 set -x
