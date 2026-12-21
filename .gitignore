@@ -67,6 +67,7 @@
 /.local/share/
 /.local/state/
 /.minikube/
+/.mlx-serve/
 /.n8n-docker-data/
 /.npm/
 /.npmrc
