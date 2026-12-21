@@ -39,10 +39,9 @@ if [[ "$ACTION" == "install" ]]; then
   # 3. Generate deployment manifest pinning MicroCeph to /dev/nvme0n1p4
   NODE_FQDN="$(hostname -f)"
   cat <<EOF > "$MANIFEST_FILE"
-deployment:
-  microceph_config:
-    $NODE_FQDN:
-      osd_devices: $OSD_DEVICE
+microceph_config:
+  $NODE_FQDN:
+    osd_devices: $OSD_DEVICE
 EOF
 
   # 4. Bootstrap with manifest, configure, enable Vault + Barbican, and create encrypted volume type
