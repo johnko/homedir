@@ -5,17 +5,16 @@ set -x
 
 cd ~/
 
-if [[ ! -e homedir ]]; then
-  git clone https://github.com/johnko/homedir.git
-fi
-
-if [[ -e homedir ]]; then
-  if [[ -e homedir/.git ]]; then
-    if [[ ! -e .git ]]; then
-      mv homedir/.git ./
-    fi
+if [[ ! -e .git ]]; then
+  if [[ ! -e homedir ]]; then
+    git clone https://github.com/johnko/homedir.git
   fi
-  rm -fr homedir
+  if [[ -e homedir/.git ]]; then
+    mv homedir/.git ./
+  fi
+  if [[ -e homedir ]]; then
+    rm -fr homedir
+  fi
 fi
 
 git pull
