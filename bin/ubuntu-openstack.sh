@@ -179,6 +179,9 @@ EOF
   # 5. Optional: launch a test instance
   # sg snap_daemon -c "sunbeam launch ubuntu --name test"
 
+  set +x
+  echo "Complete"
+
 elif [[ "$ACTION" == "upgrade" ]]; then
   sudo snap unhold openstack || true
   sudo snap refresh openstack --channel="$CHANNEL"
