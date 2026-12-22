@@ -83,6 +83,7 @@ destroy_cluster() {
   rm -rf "$HOME/.local/share/openstack" "$HOME/.local/share/juju" "$MANIFEST_FILE" "$VAULT_DIR" "$ADMIN_RC" "$DEMO_RC"
   if [[ -b "$OSD_DEVICE" ]]; then
     sudo wipefs -a "$OSD_DEVICE" || true
+    sudo blkdiscard -f "$OSD_DEVICE" 2>/dev/null || sudo dd if=/dev/zero of="$OSD_DEVICE" bs=1M count=100 status=none || true
   fi
 }
 
