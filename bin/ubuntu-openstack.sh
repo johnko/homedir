@@ -19,7 +19,7 @@ if ! command -v snap >/dev/null 2>&1; then
 fi
 
 unseal_vault() {
-  if [[ ! -f "$UNSEAL_KEY_FILE" ]]; then
+  if [[ ! -s "$UNSEAL_KEY_FILE" ]]; then
     echo "ERROR: Unseal key file not found at $UNSEAL_KEY_FILE" >&2
     exit 1
   fi
@@ -140,7 +140,7 @@ EOF
     sunbeam enable vault
 
     # Initialize Vault only once (if unseal key doesn't already exist)
-    if [[ ! -f \"$UNSEAL_KEY_FILE\" || ! -f \"$ROOT_TOKEN_FILE\" ]]; then
+    if [[ ! -s \"$UNSEAL_KEY_FILE\" || ! -s \"$ROOT_TOKEN_FILE\" ]]; then
       mkdir -p \"$VAULT_DIR\"
       chmod 700 \"$VAULT_DIR\"
 
