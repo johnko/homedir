@@ -78,14 +78,6 @@ core:
     charms:
       role-distributor:
         channel: latest/beta
-      microceph:
-        channel: latest/beta
-      microovn:
-        channel: latest/beta
-      k8s:
-        channel: latest/beta
-      openstack-hypervisor:
-        channel: latest/beta
 EOF
 
   # 4. Bootstrap with manifest, configure, enable Vault + Barbican, and create encrypted volume type
