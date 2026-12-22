@@ -8,6 +8,8 @@ MANIFEST_FILE="$HOME/sunbeam-manifest.yaml"
 VAULT_DIR="$HOME/sunbeam-vault"
 UNSEAL_KEY_FILE="$VAULT_DIR/unseal-key-1"
 ROOT_TOKEN_FILE="$VAULT_DIR/root-token"
+ADMIN_RC="$HOME/admin-openrc"
+DEMO_RC="$HOME/demo-openrc"
 
 # snap info openstack
 
@@ -49,10 +51,10 @@ check_status() {
   echo -e "\n=== Vault Status ==="
   juju status -m openstack vault --color || true
 
-  if [[ -f "$HOME/admin-openrc" ]]; then
+  if [[ -f "$ADMIN_RC" ]]; then
     echo -e "\n=== Cinder Volume Types ==="
     (
-      source "$HOME/admin-openrc"
+      source "$ADMIN_RC"
       openstack volume type list || true
     )
   fi
@@ -78,7 +80,7 @@ destroy_cluster() {
     done
   fi
 
-  rm -rf "$HOME/.local/share/openstack" "$HOME/.local/share/juju" "$MANIFEST_FILE"
+  rm -rf "$HOME/.local/share/openstack" "$HOME/.local/share/juju" "$MANIFEST_FILE" "$VAULT_DIR" "$ADMIN_RC" "$DEMO_RC"
   if [[ -b "$OSD_DEVICE" ]]; then
     sudo wipefs -a "$OSD_DEVICE" || true
   fi
@@ -93,17 +95,20 @@ elif [[ "$ACTION" == "destroy" ]]; then
   destroy_cluster
 
 elif [[ "$ACTION" == "install" ]]; then
-  # 1. Install or refresh Sunbeam to the target channel
-  if snap list openstack >/dev/null 2>&1; then
-    sudo snap refresh openstack --channel="$CHANNEL"
-  else
+  # 1. Install or refresh Sunbeam only if not already on the target channel
+  CURRENT_TRACK=$(snap list openstack 2>/dev/null | awk 'NR==2{print $4}' || true)
+  if [[ -z "$CURRENT_TRACK" ]]; then
     sudo snap install openstack --channel="$CHANNEL"
+  elif [[ "$CURRENT_TRACK" != "$CHANNEL" ]]; then
+    sudo snap refresh openstack --channel="$CHANNEL"
   fi
 
-  # 2. Prepare the machine
-  sunbeam prepare-node-script --bootstrap | bash -x
+  # 2. Prepare the machine only if the Juju localhost controller isn't already bootstrapped
+  if ! juju controllers --format json 2>/dev/null | grep -q '"sunbeam-controller"'; then
+    sunbeam prepare-node-script --bootstrap | bash -x
+  fi
 
-  # 3. Generate deployment manifest pinning MicroCeph to /dev/nvme0n1p4 and 26.04 charm channels
+  # 3. Generate deployment manifest (always safe to overwrite)
   NODE_FQDN="$(hostname -f)"
   cat <<EOF > "$MANIFEST_FILE"
 core:
@@ -120,41 +125,50 @@ core:
         channel: 4.0/beta
 EOF
 
-  # 4. Bootstrap with manifest, configure, enable Vault + Barbican, and create encrypted volume type
+  # 4. Run idempotent bootstrap, configure, Vault + Barbican, and Cinder volume type
   sg snap_daemon -c "
     set -euxo pipefail
 
+    # Bootstrap is Terraform-backed and naturally resumable
     sunbeam cluster bootstrap --accept-defaults --role control,compute,storage --manifest \"$MANIFEST_FILE\"
-    sunbeam configure --accept-defaults --openrc demo-openrc
 
-    # Enable and initialize Vault (1 key share, threshold 1)
+    # Configure cloud (idempotent; regenerates demo-openrc)
+    sunbeam configure --accept-defaults --openrc \"$DEMO_RC\"
+
+    # Enable Vault (idempotent)
     sunbeam enable vault
-    mkdir -p \"$VAULT_DIR\"
-    chmod 700 \"$VAULT_DIR\"
 
-    INIT_OUT=\$(sunbeam vault init 1 1)
-    echo \"\$INIT_OUT\" | awk '/Unseal keys:/{getline; print \$1}' > \"$UNSEAL_KEY_FILE\"
-    echo \"\$INIT_OUT\" | awk '/Root token:/{print \$NF}' > \"$ROOT_TOKEN_FILE\"
-    chmod 600 \"$UNSEAL_KEY_FILE\" \"$ROOT_TOKEN_FILE\"
+    # Initialize Vault only once (if unseal key doesn't already exist)
+    if [[ ! -f \"$UNSEAL_KEY_FILE\" || ! -f \"$ROOT_TOKEN_FILE\" ]]; then
+      mkdir -p \"$VAULT_DIR\"
+      chmod 700 \"$VAULT_DIR\"
 
-    # Unseal Vault and authorize the Vault charm
-    sunbeam vault unseal < \"$UNSEAL_KEY_FILE\"
+      INIT_OUT=\$(sunbeam vault init 1 1)
+      echo \"\$INIT_OUT\" | awk '/Unseal keys:/{getline; print \$1}' > \"$UNSEAL_KEY_FILE\"
+      echo \"\$INIT_OUT\" | awk '/Root token:/{print \$NF}' > \"$ROOT_TOKEN_FILE\"
+      chmod 600 \"$UNSEAL_KEY_FILE\" \"$ROOT_TOKEN_FILE\"
+    fi
+
+    # Unseal Vault (safe to run even if already unsealed) and authorize charm
+    sunbeam vault unseal < \"$UNSEAL_KEY_FILE\" || true
     sunbeam vault authorize-charm < \"$ROOT_TOKEN_FILE\"
 
-    # Enable Secrets (Barbican) to wire up Cinder & Nova encryption
+    # Enable Secrets / Barbican (idempotent)
     sunbeam enable secrets
 
-    # Create encrypted Cinder volume type as admin
-    sunbeam openrc > admin-openrc
-    source admin-openrc
+    # Create encrypted Cinder volume type only if it doesn't exist yet
+    sunbeam openrc > \"$ADMIN_RC\"
+    source \"$ADMIN_RC\"
 
     openstack role add --user demo --project demo creator || true
-    openstack volume type create luks-encrypted
-    openstack volume type set luks-encrypted \
-      --encryption-provider luks \
-      --encryption-cipher aes-xts-plain64 \
-      --encryption-key-size 256 \
-      --encryption-control-location front-end
+    if ! openstack volume type show luks-encrypted >/dev/null 2>&1; then
+      openstack volume type create luks-encrypted
+      openstack volume type set luks-encrypted \
+        --encryption-provider luks \
+        --encryption-cipher aes-xts-plain64 \
+        --encryption-key-size 256 \
+        --encryption-control-location front-end
+    fi
   "
 
   # 5. Optional: launch a test instance
