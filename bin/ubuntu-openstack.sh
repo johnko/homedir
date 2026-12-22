@@ -30,25 +30,26 @@ unseal_vault() {
 destroy_cluster() {
   sudo snap remove --purge openstack juju microceph microovn k8s openstack-hypervisor || true
 
-  rm -rf "$HOME/.local/share/openstack" "$HOME/.local/share/juju" "$MANIFEST_FILE"
-  if [[ -b "$OSD_DEVICE" ]]; then
-    sudo wipefs -a "$OSD_DEVICE" || true
-  fi
-
+  # Clean up leftover Juju host agents and state
   sudo systemctl stop 'jujud-*' 2>/dev/null || true
   sudo systemctl disable 'jujud-*' 2>/dev/null || true
   sudo rm -f /etc/systemd/system/jujud-* /lib/systemd/system/jujud-*
   sudo systemctl daemon-reload
-
   sudo rm -rf /var/lib/juju /var/log/juju /run/juju
 
+  # Clean up leftover LXD Juju controller container and trust certificate
   if command -v lxc >/dev/null 2>&1; then
     for c in $(lxc list --format csv -c n | grep '^juju-' || true); do
-      lxc delete --force "$c"
+      lxc delete --force "$c" || true
     done
     for f in $(lxc config trust list --format csv | awk -F, '$2=="juju"{print $4}' || true); do
-      lxc config trust remove "$f"
+      lxc config trust remove "$f" || true
     done
+  fi
+
+  rm -rf "$HOME/.local/share/openstack" "$HOME/.local/share/juju" "$MANIFEST_FILE"
+  if [[ -b "$OSD_DEVICE" ]]; then
+    sudo wipefs -a "$OSD_DEVICE" || true
   fi
 }
 
@@ -64,7 +65,7 @@ elif [[ "$ACTION" == "install" ]]; then
   # 2. Prepare the machine
   sunbeam prepare-node-script --bootstrap | bash -x
 
-  # 3. Generate deployment manifest pinning MicroCeph to /dev/nvme0n1p4
+  # 3. Generate deployment manifest pinning MicroCeph to /dev/nvme0n1p4 and 26.04 charm channels
   NODE_FQDN="$(hostname -f)"
   cat <<EOF > "$MANIFEST_FILE"
 core:
@@ -73,6 +74,18 @@ core:
       $NODE_FQDN:
         osd_devices:
           - $OSD_DEVICE
+  software:
+    charms:
+      role-distributor:
+        channel: latest/beta
+      microceph:
+        channel: latest/beta
+      microovn:
+        channel: latest/beta
+      k8s:
+        channel: latest/beta
+      openstack-hypervisor:
+        channel: latest/beta
 EOF
 
   # 4. Bootstrap with manifest, configure, enable Vault + Barbican, and create encrypted volume type
