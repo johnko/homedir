@@ -29,7 +29,7 @@ unseal_vault() {
     set -euxo pipefail
     sunbeam vault unseal \"$UNSEAL_KEY\"
   "
-  sudo k8s kubectl exec -n openstack vault-0 -c vault -- env VAULT_ADDR="https://127.0.0.1:8200" VAULT_SKIP_VERIFY=true vault operator unseal "$UNSEAL_KEY"
+  sudo k8s kubectl exec -n openstack vault-0 -c vault -- vault operator unseal -address=https://127.0.0.1:8200 -tls-skip-verify "$UNSEAL_KEY"
 }
 
 check_status() {
