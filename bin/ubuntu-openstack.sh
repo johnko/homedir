@@ -27,6 +27,37 @@ unseal_vault() {
   "
 }
 
+check_status() {
+  set +x
+  echo "=== Snap Channel ==="
+  snap list openstack || true
+
+  echo -e "\n=== Sunbeam Cluster ==="
+  sg snap_daemon -c "sunbeam cluster list" || true
+
+  echo -e "\n=== MicroCeph & Ceph ==="
+  sudo microceph disk list || true
+  sudo ceph -s || true
+
+  echo -e "\n=== Kubernetes (openstack namespace) ==="
+  sudo k8s status || true
+  sudo k8s kubectl get pods -n openstack || true
+
+  echo -e "\n=== Juju OpenStack Model ==="
+  juju status -m openstack --color || true
+
+  echo -e "\n=== Vault Status ==="
+  juju status -m openstack vault --color || true
+
+  if [[ -f "$HOME/admin-openrc" ]]; then
+    echo -e "\n=== Cinder Volume Types ==="
+    (
+      source "$HOME/admin-openrc"
+      openstack volume type list || true
+    )
+  fi
+}
+
 destroy_cluster() {
   sudo snap remove --purge openstack juju microceph microovn k8s openstack-hypervisor || true
 
@@ -55,12 +86,19 @@ destroy_cluster() {
 
 set -x
 
-if [[ "$ACTION" == "destroy" ]]; then
+if [[ "$ACTION" == "status" ]]; then
+  check_status
+
+elif [[ "$ACTION" == "destroy" ]]; then
   destroy_cluster
 
 elif [[ "$ACTION" == "install" ]]; then
-  # 1. Install Sunbeam directly on the target channel
-  sudo snap install openstack --channel="$CHANNEL"
+  # 1. Install or refresh Sunbeam to the target channel
+  if snap list openstack >/dev/null 2>&1; then
+    sudo snap refresh openstack --channel="$CHANNEL"
+  else
+    sudo snap install openstack --channel="$CHANNEL"
+  fi
 
   # 2. Prepare the machine
   sunbeam prepare-node-script --bootstrap | bash -x
@@ -145,6 +183,6 @@ elif [[ "$ACTION" == "unseal" ]]; then
   unseal_vault
 
 else
-  echo "Usage: $0 [install|upgrade|unseal|destroy]" >&2
+  echo "Usage: $0 [install|upgrade|unseal|status|destroy]" >&2
   exit 1
 fi
