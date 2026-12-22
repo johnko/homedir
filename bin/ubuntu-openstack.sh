@@ -90,10 +90,14 @@ destroy_cluster() {
   fi
 }
 
+restart_clusterd() {
+  sudo systemctl status snap.openstack.clusterd.service || sudo systemctl start snap.openstack.clusterd.service
+}
+
 set -x
 
 if [[ "$ACTION" == "status" ]]; then
-  sudo systemctl status snap.openstack.clusterd.service || sudo systemctl start snap.openstack.clusterd.service
+  restart_clusterd
   check_status
 
 elif [[ "$ACTION" == "destroy" ]]; then
@@ -204,7 +208,9 @@ elif [[ "$ACTION" == "upgrade" ]]; then
   "
 
 elif [[ "$ACTION" == "unseal" ]]; then
+  restart_clusterd
   unseal_vault
+  sudo snap restart microceph
 
 else
   echo "Usage: $0 [install|upgrade|unseal|status|destroy]" >&2
