@@ -78,6 +78,8 @@ core:
     charms:
       role-distributor:
         channel: latest/beta
+      rabbitmq-k8s:
+        channel: 4.0/beta
 EOF
 
   # 4. Bootstrap with manifest, configure, enable Vault + Barbican, and create encrypted volume type
