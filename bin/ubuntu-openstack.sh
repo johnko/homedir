@@ -92,6 +92,7 @@ destroy_cluster() {
 set -x
 
 if [[ "$ACTION" == "status" ]]; then
+  sudo systemctl status snap.openstack.clusterd.service || sudo systemctl start snap.openstack.clusterd.service
   check_status
 
 elif [[ "$ACTION" == "destroy" ]]; then
