@@ -20,12 +20,14 @@ fi
 
 unseal_vault() {
   if [[ ! -s "$UNSEAL_KEY_FILE" ]]; then
-    echo "ERROR: Unseal key file not found at $UNSEAL_KEY_FILE" >&2
+    echo "ERROR: Unseal key file not found or empty at $UNSEAL_KEY_FILE" >&2
     exit 1
   fi
+  local UNSEAL_KEY
+  UNSEAL_KEY="$(<"$UNSEAL_KEY_FILE")"
   sg snap_daemon -c "
     set -euxo pipefail
-    sunbeam vault unseal < \"$UNSEAL_KEY_FILE\"
+    sunbeam vault unseal \"$UNSEAL_KEY\"
   "
 }
 
@@ -151,8 +153,10 @@ EOF
     fi
 
     # Unseal Vault (safe to run even if already unsealed) and authorize charm
-    sunbeam vault unseal < \"$UNSEAL_KEY_FILE\" || true
-    sunbeam vault authorize-charm < \"$ROOT_TOKEN_FILE\"
+    UNSEAL_KEY=\$(<\"$UNSEAL_KEY_FILE\")
+    ROOT_TOKEN=\$(<\"$ROOT_TOKEN_FILE\")
+    sunbeam vault unseal \"\$UNSEAL_KEY\" || true
+    sunbeam vault authorize-charm \"\$ROOT_TOKEN\"
 
     # Enable Secrets / Barbican (idempotent)
     sunbeam enable secrets
