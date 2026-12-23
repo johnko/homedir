@@ -32,6 +32,7 @@ sd.cycleAudioOutput = function()
   local nextDevice = devices[nextIndex]
   if nextDevice:setDefaultOutputDevice() then
     hs.alert.show("Audio Output: " .. nextDevice:name())
+    nextDevice:setDefaultEffectDevice()
   else
     hs.alert.show("Failed to switch to " .. nextDevice:name())
   end
