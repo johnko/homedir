@@ -86,7 +86,6 @@
 ########## Left Group Convenient Keys #########################################################
 
                  alt + cmd - 0x32 : skhd --key "ctrl + alt + cmd - 0x32"
-  shift + ctrl + alt + cmd - 0x32 : skhd --key "shift + ctrl + alt + cmd - 8"
 
 ########## MacOS Custom Keyboard Shortcuts #########################################################
 
