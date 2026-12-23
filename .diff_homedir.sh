@@ -36,6 +36,11 @@ terminal-kctxt-qa-k9s.scpt
 test-secrets-template.yaml
 EXPECTEDDIFFSEPERATOR
 .aws
+Cursor
+homedir-setup.sh
+tasks.json
+terminal-aws*
+ubuntu-openstack.sh
 ${3}.Brewfile
 ${3}.gitconfig
 ${3}.gitignore
