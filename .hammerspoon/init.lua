@@ -31,7 +31,12 @@ hs.hotkey.bind( { "ctrl", "alt", "cmd" }, "`", false, mouseAndMusic)
 
 -- --------------------------------------------------
 
-local skhdYabaiAlt = require 'skhd-yabai-alternative'
+local skhd_yabai_alt = require 'skhd-yabai-alternative'
+
+-- --------------------------------------------------
+
+local sounddevices = require 'sounddevices'
+hs.hotkey.bind( { "ctrl", "alt", "cmd" }, "up", sounddevices.cycleAudioOutput)
 
 -- --------------------------------------------------
 
@@ -44,6 +49,6 @@ end)
 -- --------------------------------------------------
 
 local windowpicker = require 'windowpicker'
- hs.hotkey.bind({ "ctrl", "alt", "cmd", "shift" }, "tab", "Window picker, All Screens" , function()windowpicker.switch(nil)end)
+hs.hotkey.bind({ "ctrl", "alt", "cmd", "shift" }, "tab", "Window picker, All Screens" , function()windowpicker.switch(nil)end)
 
 -- --------------------------------------------------

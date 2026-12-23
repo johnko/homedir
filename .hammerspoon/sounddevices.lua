@@ -1,0 +1,40 @@
+local sd = {}
+
+sd.cycleAudioOutput = function()
+  local allDevices = hs.audiodevice.allOutputDevices()
+  local devices = {}
+
+  -- Filter out devices containing "U32" or "Smart"
+  for _, device in ipairs(allDevices) do
+    local name = device:name() or ""
+    if not name:find("U32", 1, true) and not name:find("Smart", 1, true) and not name:find("LG", 1, true) then
+      table.insert(devices, device)
+    end
+  end
+
+  if #devices == 0 then
+    hs.alert.show("No eligible audio output devices found")
+    return
+  end
+
+  local current = hs.audiodevice.defaultOutputDevice()
+  local nextIndex = 1
+
+  if current then
+    for i, device in ipairs(devices) do
+      if device:uid() == current:uid() then
+        nextIndex = (i % #devices) + 1
+        break
+      end
+    end
+  end
+
+  local nextDevice = devices[nextIndex]
+  if nextDevice:setDefaultOutputDevice() then
+    hs.alert.show("Audio Output: " .. nextDevice:name())
+  else
+    hs.alert.show("Failed to switch to " .. nextDevice:name())
+  end
+end
+
+return sd
