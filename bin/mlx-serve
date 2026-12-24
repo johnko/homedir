@@ -12,7 +12,7 @@ ddalcu/Inkling-2-Mini-MLX-8bit
 if [[ "help" == "$@" ]]; then
   echo "try:"
   for i in $MODELS ; do
-    echo "mlx-serve --serve --host 127.0.0.1 --port 11234 --model ~/.mlx-serve/models/$i"
+    echo "mlx-serve --serve --port 11234 --host 0.0.0.0 --log-level error --log-file off --metrics --pld --pld-draft-len 5 --pld-key-len 3 --w8a8 --prefix-cache-entries 8 --prefix-cache-disk off --max-resident-models 2 --idle-evict-secs 300 --model ~/.mlx-serve/models/$i"
   done
   exit
 fi
