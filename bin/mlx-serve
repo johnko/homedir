@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+MLX_BIN="${HOME}/Applications/MLX-Serve.app/Contents/MacOS/mlx-serve"
+
+if [[ ! -x "$MLX_BIN" ]]; then
+  echo "Error: mlx-serve binary not found in ~/Applications or /Applications" >&2
+  exit 1
+fi
+
+exec "$MLX_BIN" "$@"
