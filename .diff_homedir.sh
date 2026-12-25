@@ -20,9 +20,6 @@ jenkins-lts
 keychron
 known_hosts
 lab-squid-ramdisk
-lulu
-macos-lulu-rules-permafy.py
-macos-lulu-rules-prettify.sh
 macos-opencode-update.sh
 nuphy
 old
