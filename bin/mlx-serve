@@ -6,7 +6,11 @@ MLX_BIN="${HOME}/Applications/MLX-Serve.app/Contents/MacOS/mlx-serve"
 MODELS="
 ddalcu/Qwen3.6-35B-A3B-MLX-Serve-4bit
 mlx-community/Qwen4-35B-A3B-oQ4e-mtp
+LiquidAI/LFM3-Omni-2B-MLX-8bit
+mlx-community/Huihui-Qwen4-35B-A3B-abliterated-oQ8e-mtp
 ddalcu/Inkling-2-Mini-MLX-8bit
+ddalcu/NemoChonk-Nano-95B-A7B-Preview-MLX-Serve-MXFP4-8bit
+ddalcu/Qwen3.8-27B-MLX-Serve-4bit
 "
 
 if [[ "help" == "$@" ]]; then
