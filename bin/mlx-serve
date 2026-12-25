@@ -4,19 +4,30 @@ set -euo pipefail
 MLX_BIN="${HOME}/Applications/MLX-Serve.app/Contents/MacOS/mlx-serve"
 
 MODELS="
-ddalcu/Qwen3.6-35B-A3B-MLX-Serve-4bit
-mlx-community/Qwen4-35B-A3B-oQ4e-mtp
-LiquidAI/LFM3-Omni-2B-MLX-8bit
-mlx-community/Huihui-Qwen4-35B-A3B-abliterated-oQ8e-mtp
-ddalcu/Inkling-2-Mini-MLX-8bit
-ddalcu/NemoChonk-Nano-95B-A7B-Preview-MLX-Serve-MXFP4-8bit
-ddalcu/Qwen3.8-27B-MLX-Serve-4bit
+mlx-community/Qwen3.5-0.8B-4bit        #545/s
+prism-ml/Ternary-Bonsai-2-2B-mlx-2bit  #443/s
+ddalcu/Qwen3.6-35B-A3B-MLX-Serve-4bit  #306/s
+mlx-community/Qwen4-35B-A3B-oQ4e-mtp   #279/s
+prism-ml/Ternary-Bonsai-2-4B-mlx-2bit  #264/s
+mlx-community/Huihui-Qwen4-35B-A3B-abliterated-oQ8e-mtp  #232/s
+ddalcu/Inkling-2-Mini-MLX-8bit     #212/s
+LiquidAI/LFM3-Omni-2B-MLX-8bit     #236/s
+mlx-community/gemma-4-e2b-it-4bit  #217/s
+ddalcu/Qwen3.8-27B-MLX-Serve-4bit  #148/s
+ddalcu/NemoChonk-Nano-95B-A7B-Preview-MLX-Serve-MXFP4-8bit  #97/s
 "
 
 if [[ "help" == "$@" ]]; then
   echo "try:"
   for i in $MODELS ; do
-    echo "mlx-serve --serve --port 11234 --host 0.0.0.0 --log-level error --log-file off --metrics --pld --pld-draft-len 5 --pld-key-len 3 --w8a8 --prefix-cache-entries 8 --prefix-cache-disk off --max-resident-models 2 --idle-evict-secs 300 --model ~/.mlx-serve/models/$i"
+    if [[ ! "$i" == "#"* ]]; then
+      MODEL_NAME="$i"
+    else
+      MODEL_TPS="$i"
+      echo "$MODEL_TPS $MODEL_NAME "
+      echo "mlx-serve --serve --port 11234 --host 0.0.0.0 --log-level error --log-file off --metrics --pld --pld-draft-len 5 --pld-key-len 3 --w8a8 --prefix-cache-entries 8 --prefix-cache-disk off --max-resident-models 2 --idle-evict-secs 300 --model ~/.mlx-serve/models/$MODEL_NAME" | sed "s, --m, \\\ \n--m,g"
+      echo
+    fi
   done
   exit
 fi
