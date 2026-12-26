@@ -272,8 +272,8 @@ sy.setAllKeyBinds = function()
     sy.setKeyBind(cacs, "p", { x = x2Thirds,     y = yBuffer, w = wThirdSide,   h = hBottomThird })
 
     -- 2/3 x 2/3
-    -- sy.setKeyBind(cacs, "h", { x = xBuffer, y = yTopTwoThird, w = (wThirdSide + wThirdMiddle), h = hBottom2Thirds })
-    sy.setKeyBind(cacs, "h", { x = xBuffer, y = yTopTwoThird, w = (wThirdSide + ( wThirdMiddle / 3 ) ), h = ( hBottom2Thirds * 2 / 3) })
+    -- sy.setKeyBind(cacs, "h", { x = xMiddleThird, y = yTopTwoThird, w = (wThirdSide + wThirdMiddle), h = hBottom2Thirds })
+    sy.setKeyBind(cacs, "h", { x = xMiddleThird, y = yTopTwoThird, w = (wThirdSide + ( wThirdMiddle / 3 ) ), h = ( hBottom2Thirds * 2 / 3) })
   end
 end
 
