@@ -42,4 +42,11 @@ sd.cycleAudioOutput = function()
   end
 end
 
+sd.setAudioVolume = function(level)
+  local current = hs.audiodevice.defaultOutputDevice()
+  current:setMuted(false)
+  current:setVolume(level)
+  hs.alert.show("Sound Volume: " .. level .. "%")
+end
+
 return sd

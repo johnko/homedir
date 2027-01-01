@@ -37,6 +37,15 @@ local skhd_yabai_alt = require 'skhd-yabai-alternative'
 
 local sounddevices = require 'sounddevices'
 hs.hotkey.bind( { "ctrl", "alt", "cmd" }, "up", sounddevices.cycleAudioOutput)
+hs.hotkey.bind( { "ctrl", "alt", "cmd" }, "left", function()
+  sounddevices.setAudioVolume(25)
+end)
+hs.hotkey.bind( { "ctrl", "alt", "cmd" }, "down", function()
+  sounddevices.setAudioVolume(50)
+end)
+hs.hotkey.bind( { "ctrl", "alt", "cmd" }, "right", function()
+  sounddevices.setAudioVolume(75)
+end)
 
 -- --------------------------------------------------
 

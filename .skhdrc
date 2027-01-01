@@ -65,12 +65,6 @@
           ctrl + alt + cmd - n : osascript ~/.osascripts/terminal-nosleep.scpt
           ctrl + alt + cmd - m : osascript ~/.osascripts/toggle-messages.scpt
 
-########## Right Group Arrows #########################################################
-
-          ctrl + alt + cmd - down  : osascript ~/.osascripts/volume-50.scpt
-          ctrl + alt + cmd - left  : osascript ~/.osascripts/volume-25.scpt
-          ctrl + alt + cmd - right : osascript ~/.osascripts/volume-75.scpt
-
 ########## Group Function Keys #########################################################
 
                               f3 : skhd --key "ctrl - up"
