@@ -36,7 +36,7 @@ sy.movetotopofscreen = function()
 end
 
 -- Move focused window to the first screen not matching
-sy.moveToOtherScreen = function()
+sy.moveToOtherScreen = function(fallback)
   local win = hs.window.focusedWindow()
   if not win then return end
 
@@ -47,6 +47,9 @@ sy.moveToOtherScreen = function()
       return
     end
   end
+
+  sy.setFrame(fallback)
+  return
 end
 
 -- for _, screen in ipairs(hs.screen.allScreens()) do
@@ -176,10 +179,10 @@ sy.setAllKeyBinds = function()
     sy.setKeyBind(cacs, "7", { x = xBuffer, y = yBuffer, w = wFull, h = hHalf })
 
     sy.bind(cacs, "t", function()
-      sy.moveToOtherScreen()
+      sy.moveToOtherScreen({ x = xBuffer, y = yHalf, w = wFull, h = hHalf })
     end)
     sy.bind(s, "f15", function()
-      sy.moveToOtherScreen()
+      sy.moveToOtherScreen({ x = xBuffer, y = yHalf, w = wFull, h = hHalf })
     end)
     sy.setKeyBind(cacs, "y", { x = xBuffer, y = yHalf, w = wFull, h = hHalf })
     sy.setKeyBind(s,  "f16", { x = xBuffer, y = yHalf, w = wFull, h = hHalf })
@@ -214,10 +217,10 @@ sy.setAllKeyBinds = function()
     sy.setKeyBind(cacs, "7", { x = xHalf,   y = yBuffer, w = wHalf, h = hHalf })
 
     sy.bind(cacs, "t", function()
-      sy.moveToOtherScreen()
+      sy.moveToOtherScreen({ x = xBuffer, y = yHalf, w = wHalf, h = hHalf })
     end)
     sy.bind(s, "f15", function()
-      sy.moveToOtherScreen()
+      sy.moveToOtherScreen({ x = xBuffer, y = yHalf, w = wHalf, h = hHalf })
     end)
     sy.setKeyBind(cacs, "y", { x = xBuffer, y = yHalf, w = wHalf, h = hHalf })
     sy.setKeyBind(s,  "f16", { x = xBuffer, y = yHalf, w = wHalf, h = hHalf })
@@ -251,8 +254,12 @@ sy.setAllKeyBinds = function()
     sy.setKeyBind(cacs, "6", { x = xMiddleThird, y = yBuffer, w = wThirdMiddle, h = hHalf })
     sy.setKeyBind(cacs, "7", { x = x2Thirds,     y = yBuffer, w = wThirdSide,   h = hHalf })
 
-    sy.setKeyBind(cacs, "t", { x = xBuffer,      y = yHalf, w = wThirdSide,   h = hHalf })
-    sy.setKeyBind(s,  "f15", { x = xBuffer,      y = yHalf, w = wThirdSide,   h = hHalf })
+    sy.bind(cacs, "t", function()
+      sy.moveToOtherScreen({ x = xBuffer,      y = yHalf, w = wThirdSide,   h = hHalf })
+    end)
+    sy.bind(s, "f15", function()
+      sy.moveToOtherScreen({ x = xBuffer,      y = yHalf, w = wThirdSide,   h = hHalf })
+    end)
     sy.setKeyBind(cacs, "y", { x = xMiddleThird, y = yHalf, w = wThirdMiddle, h = hHalf })
     sy.setKeyBind(s,  "f16", { x = xMiddleThird, y = yHalf, w = wThirdMiddle, h = hHalf })
     sy.setKeyBind(cacs, "u", { x = x2Thirds,     y = yHalf, w = wThirdSide,   h = hHalf })
